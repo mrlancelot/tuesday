@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Personal OS - Backlog View</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4A90E2", // Updated primary
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#121820",
+                        "warm-beige": "#F9F4ED", // Updated background
+                        "retro-gray": "#e8edf2",
+                        "retro-border": "#222222", // Updated border color
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "mono": ["IBM Plex Mono", "monospace"],
+                    },
+                    boxShadow: {
+                        "hard": "4px 4px 0px 0px #222222", // Updated shadow color
+                        "hard-sm": "2px 2px 0px 0px #222222",
+                        "hard-hover": "6px 6px 0px 0px #222222",
+                    },
+                    borderWidth: {
+                        "3": "3px",
+                    }
+                },
+            },
+        }
+    </script>
+<style>.retro-scroll::-webkit-scrollbar {
+            height: 12px;
+            width: 12px;
+            background-color: #F9F4ED;
+            border-top: 2px solid #222222;
+        }
+        .retro-scroll::-webkit-scrollbar-thumb {
+            background-color: #4A90E2;
+            border: 2px solid #222222;
+            box-shadow: 2px 2px 0px 0px #222222;
+        }
+        .retro-scroll::-webkit-scrollbar-track {
+            background-color: #F9F4ED;
+        }.window-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+        .window-scroll::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border: 1px solid #222222;
+            border-radius: 0px;
+        }
+    </style>
+</head>
+<body class="bg-warm-beige dark:bg-background-dark font-display min-h-screen flex flex-col overflow-hidden text-[#222222]">
+<header class="flex-none bg-white dark:bg-[#1a202c] border-b-2 border-retro-border z-20 sticky top-0">
+<div class="flex items-center justify-between px-6 py-3">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3">
+<div class="size-8 bg-primary border-2 border-retro-border flex items-center justify-center shadow-hard-sm">
+<span class="material-symbols-outlined text-white" style="font-size: 20px;">terminal</span>
+</div>
+<h2 class="text-xl font-bold tracking-tight text-[#222222]">Personal OS <span class="text-xs font-normal text-[#222222]/60 ml-1">v1.0</span></h2>
+</div>
+<nav class="hidden md:flex items-center gap-6 border-l-2 border-[#222222]/20 pl-6 h-6">
+<a class="text-sm font-semibold text-[#222222] hover:text-primary transition-colors" href="#">File</a>
+<a class="text-sm font-semibold text-[#222222] hover:text-primary transition-colors" href="#">Edit</a>
+<a class="text-sm font-semibold text-[#222222] hover:text-primary transition-colors" href="#">View</a>
+<a class="text-sm font-semibold text-[#222222] hover:text-primary transition-colors" href="#">Window</a>
+<a class="text-sm font-semibold text-[#222222] hover:text-primary transition-colors" href="#">Help</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<input class="h-9 pl-9 pr-3 rounded-none bg-white border-2 border-retro-border focus:border-retro-border focus:bg-white focus:ring-0 text-sm w-48 transition-all shadow-hard-sm placeholder-[#222222]/40 text-[#222222]" placeholder="Search system..." type="text"/>
+<span class="material-symbols-outlined absolute left-2 top-2 text-[#222222]/60" style="font-size: 18px;">search</span>
+</div>
+<button class="flex items-center justify-center h-9 px-4 bg-primary text-white text-sm font-bold border-2 border-retro-border shadow-hard-sm hover:shadow-hard hover:-translate-y-0.5 transition-all active:translate-y-0 active:shadow-none">
+<span class="material-symbols-outlined mr-1" style="font-size: 18px;">add</span>
+                New Goal
+            </button>
+<div class="size-9 bg-center bg-cover border-2 border-retro-border shadow-hard-sm" data-alt="User profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAOG5FakqXDku9EaBDZ_OLSELOcxk1-PG_poXfUpZcfAnfEJCcjwitvzWVzG7rkS28QBEipVvxa17BnKLBR4H7k2S1VE9LziUVeObbb5mexS0S1za8V6ssMASpPF7x2GOF5YULC4c3a9UQjigqWKw_RKGHdfLGuuDxZ1yrrLxPkadrWfTRTPiDi9rIJtSStP1Xhf-ZdSL_6jQnmZLw38y69o4WUgjyz0pfDrQnCV3YQk3pznfSHzYKd8X3R-8Wfj8puCB_uysDuvfM");'></div>
+</div>
+</div>
+</header>
+<div class="flex-none bg-white/50 backdrop-blur-sm dark:bg-[#1a202c]/50 border-b-2 border-retro-border/20 px-6 py-3 flex items-center justify-between gap-4 overflow-x-auto">
+<div class="flex items-center gap-3">
+<span class="text-xs font-bold uppercase tracking-widest text-[#222222]/60 mr-2">Views</span>
+<button class="flex items-center gap-2 h-8 px-3 bg-white border-2 border-retro-border shadow-hard-sm text-xs font-bold active:translate-y-0.5 active:shadow-none transition-all text-[#222222]">
+<span class="material-symbols-outlined" style="font-size: 16px;">view_kanban</span>
+            Board
+        </button>
+<button class="flex items-center gap-2 h-8 px-3 bg-transparent border-2 border-transparent hover:bg-white/50 hover:border-retro-border/10 text-xs font-bold text-[#222222]/70 transition-all">
+<span class="material-symbols-outlined" style="font-size: 16px;">list</span>
+            List
+        </button>
+<div class="h-6 w-px bg-[#222222]/20 mx-2"></div>
+<button class="flex items-center gap-1 text-sm font-medium text-[#222222]/70 hover:text-[#222222]">
+<span class="material-symbols-outlined" style="font-size: 18px;">filter_list</span>
+            Filter: Active
+        </button>
+<button class="flex items-center gap-1 text-sm font-medium text-[#222222]/70 hover:text-[#222222]">
+<span class="material-symbols-outlined" style="font-size: 18px;">sort</span>
+            Sort: Priority
+        </button>
+</div>
+<div class="text-sm font-bold text-[#222222]/60">
+        System Backlog // User: Admin
+    </div>
+</div>
+<main class="flex-1 overflow-x-auto overflow-y-hidden p-6 retro-scroll bg-warm-beige relative">
+<div class="absolute inset-0 opacity-[0.05] pointer-events-none" style="background-image: radial-gradient(#222222 1px, transparent 1px); background-size: 20px 20px;"></div>
+<div class="flex items-start h-full gap-8 min-w-max pb-4">
+<div class="flex flex-col w-80 h-full max-h-full group/column">
+<div class="flex items-center justify-between bg-primary text-white border-2 border-retro-border border-b-0 px-3 py-2 shadow-sm select-none">
+<div class="flex items-center gap-2 overflow-hidden">
+<span class="font-mono text-xs opacity-80">G-001</span>
+<h3 class="font-bold text-sm truncate">Build Personal OS MVP</h3>
+</div>
+<div class="flex gap-1.5 shrink-0">
+<button class="size-3.5 border border-white bg-transparent hover:bg-white/20 flex items-center justify-center">
+<div class="w-1.5 h-0.5 bg-white"></div>
+</button>
+<button class="size-3.5 border border-white bg-transparent hover:bg-white/20 flex items-center justify-center">
+<div class="size-1.5 border border-white"></div>
+</button>
+</div>
+</div>
+<div class="flex-1 bg-white/50 border-2 border-retro-border flex flex-col overflow-hidden shadow-hard">
+<div class="p-3 overflow-y-auto window-scroll flex-1 space-y-4">
+<div class="bg-white border-2 border-retro-border p-3 shadow-hard hover:shadow-hard-hover transition-all cursor-grab active:cursor-grabbing group/card relative">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] font-bold text-[#222222]/50 font-mono">T-104</span>
+<div class="bg-red-100 text-[#222222] border border-retro-border px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider">High</div>
+</div>
+<h4 class="font-bold text-sm leading-tight text-[#222222] mb-2">Design Database Schema</h4>
+<p class="text-xs text-[#222222]/70 line-clamp-2 mb-3">Define tables for Goals, Projects, and Tasks. Ensure strict hierarchy constraints.</p>
+<div class="flex items-center justify-between border-t border-[#222222]/10 pt-2">
+<div class="flex items-center gap-1 text-xs text-[#222222]/60">
+<span class="material-symbols-outlined" style="font-size: 14px;">calendar_today</span>
+<span>Oct 12</span>
+</div>
+<div class="size-5 rounded-full bg-gray-200 border border-retro-border" data-alt="Assignee avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAgsh_g3fY6X6N5QAz-kEJKrDKr3f6I6-5oZVohQWUkt3jkJqWNFDDMVFw11RD2StjLY4crqnIWV8pZqaSjSiDkA1EbpWxJYEVkFglUN7mtYfZ0-Pk5YC-_f15UoVnlnW7vVxs8om_LFgPZuckr_5ySIJ3ky_28p6kRcSHxYFCixeUFKuLg0YrCoQ8ipizvm_UadBojjZarDsqZ9Svh4_ONLbOw8LpqmpQHIeYdw81yvYc_picPgskKlyJhfVQc8m3hlIrmSXZmRTU"); background-size: cover;'></div>
+</div>
+</div>
+<div class="bg-white border-2 border-retro-border p-3 shadow-hard hover:shadow-hard-hover transition-all cursor-grab active:cursor-grabbing group/card relative">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] font-bold text-[#222222]/50 font-mono">T-105</span>
+<div class="bg-yellow-100 text-[#222222] border border-retro-border px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider">Med</div>
+</div>
+<h4 class="font-bold text-sm leading-tight text-[#222222] mb-2">Setup React Repo</h4>
+<div class="flex items-center justify-between border-t border-[#222222]/10 pt-2 mt-2">
+<div class="flex items-center gap-1 text-xs text-[#222222]/60">
+<span class="material-symbols-outlined" style="font-size: 14px;">calendar_today</span>
+<span>Oct 14</span>
+</div>
+<div class="size-5 rounded-full bg-blue-100 border border-retro-border flex items-center justify-center text-[8px] font-bold text-[#222222]">JD</div>
+</div>
+</div>
+</div>
+<div class="p-2 border-t-2 border-retro-border bg-white">
+<button class="w-full py-2 flex items-center justify-center gap-2 text-xs font-bold text-[#222222]/60 hover:bg-gray-50 hover:text-primary rounded border border-transparent hover:border-primary/20 transition-colors">
+<span class="material-symbols-outlined" style="font-size: 16px;">add</span>
+                        Add Task
+                    </button>
+</div>
+</div>
+</div>
+<div class="flex flex-col w-80 h-full max-h-full group/column">
+<div class="flex items-center justify-between bg-white text-[#222222] border-2 border-retro-border border-b-0 px-3 py-2 shadow-sm select-none">
+<div class="flex items-center gap-2 overflow-hidden">
+<span class="font-mono text-xs opacity-60">G-002</span>
+<h3 class="font-bold text-sm truncate">Health &amp; Fitness Q3</h3>
+</div>
+<div class="flex gap-1.5 shrink-0 opacity-50">
+<button class="size-3.5 border border-[#222222] bg-transparent flex items-center justify-center">
+<div class="w-1.5 h-0.5 bg-[#222222]"></div>
+</button>
+<button class="size-3.5 border border-[#222222] bg-transparent flex items-center justify-center">
+<div class="size-1.5 border border-[#222222]"></div>
+</button>
+</div>
+</div>
+<div class="flex-1 bg-white/50 border-2 border-retro-border flex flex-col overflow-hidden shadow-hard">
+<div class="p-3 overflow-y-auto window-scroll flex-1 space-y-4">
+<div class="bg-white border-2 border-retro-border p-3 shadow-hard hover:shadow-hard-hover transition-all cursor-grab active:cursor-grabbing group/card relative">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] font-bold text-[#222222]/50 font-mono">T-201</span>
+<div class="bg-green-100 text-[#222222] border border-retro-border px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider">Low</div>
+</div>
+<h4 class="font-bold text-sm leading-tight text-[#222222] mb-2">Research Gym Memberships</h4>
+<p class="text-xs text-[#222222]/70 line-clamp-2 mb-3">Compare prices for Planet Fitness vs Local Gold's Gym. Check for sauna access.</p>
+<div class="flex items-center justify-between border-t border-[#222222]/10 pt-2">
+<div class="flex items-center gap-1 text-xs text-[#222222]/60">
+<span class="material-symbols-outlined" style="font-size: 14px;">calendar_today</span>
+<span>Today</span>
+</div>
+<div class="size-5 rounded-full bg-gray-200 border border-retro-border" data-alt="Assignee avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBsqqoIto18ZSZEAKX3QNFrg_kRSFO7sNiLPq-9_AEKB_d9IolojtJNDNMqrtSEiCUh_Mlkt5PBJaYA1m98b8qZdVfbUKpJ1DYGC-l8b1F0JG9vc46skQNO-ucsKp61xAiq0eDa8QZ6iA6BwFyxp4euYyYS4KaJt4eLNAtgiuHQbsV_zDkndm7qB1wcQLwOUa7rzAzq2k_ZXYeRHOx51qWZQgMunNczzXPgAw4gkO1d_p8gH_t7Vj8NABIHEPzGHIZFJiMTkx7Q-dA"); background-size: cover;'></div>
+</div>
+</div>
+<div class="bg-white border-2 border-retro-border p-3 shadow-hard hover:shadow-hard-hover transition-all cursor-grab active:cursor-grabbing group/card relative">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] font-bold text-[#222222]/50 font-mono">T-204</span>
+<div class="bg-red-100 text-[#222222] border border-retro-border px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider">High</div>
+</div>
+<h4 class="font-bold text-sm leading-tight text-[#222222] mb-2">Meal Prep Sunday</h4>
+<div class="flex items-center gap-2 mb-3">
+<span class="text-[10px] bg-gray-100 text-[#222222] px-1.5 py-0.5 border border-retro-border">#health</span>
+<span class="text-[10px] bg-gray-100 text-[#222222] px-1.5 py-0.5 border border-retro-border">#recurring</span>
+</div>
+<div class="flex items-center justify-between border-t border-[#222222]/10 pt-2">
+<div class="flex items-center gap-1 text-xs text-[#222222]/60">
+<span class="material-symbols-outlined" style="font-size: 14px;">calendar_today</span>
+<span>Oct 15</span>
+</div>
+</div>
+</div>
+</div>
+<div class="p-2 border-t-2 border-retro-border bg-white">
+<button class="w-full py-2 flex items-center justify-center gap-2 text-xs font-bold text-[#222222]/60 hover:bg-gray-50 hover:text-primary rounded border border-transparent hover:border-primary/20 transition-colors">
+<span class="material-symbols-outlined" style="font-size: 16px;">add</span>
+                        Add Task
+                    </button>
+</div>
+</div>
+</div>
+<div class="flex flex-col w-80 h-full max-h-full group/column">
+<div class="flex items-center justify-between bg-white text-[#222222] border-2 border-retro-border border-b-0 px-3 py-2 shadow-sm select-none">
+<div class="flex items-center gap-2 overflow-hidden">
+<span class="font-mono text-xs opacity-60">G-003</span>
+<h3 class="font-bold text-sm truncate">Financial Audit</h3>
+</div>
+<div class="flex gap-1.5 shrink-0 opacity-50">
+<button class="size-3.5 border border-[#222222] bg-transparent flex items-center justify-center">
+<div class="w-1.5 h-0.5 bg-[#222222]"></div>
+</button>
+<button class="size-3.5 border border-[#222222] bg-transparent flex items-center justify-center">
+<div class="size-1.5 border border-[#222222]"></div>
+</button>
+</div>
+</div>
+<div class="flex-1 bg-white/50 border-2 border-retro-border flex flex-col overflow-hidden shadow-hard">
+<div class="p-3 overflow-y-auto window-scroll flex-1 space-y-4">
+<div class="bg-white border-2 border-retro-border p-3 shadow-hard hover:shadow-hard-hover transition-all cursor-grab active:cursor-grabbing group/card relative">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] font-bold text-[#222222]/50 font-mono">T-301</span>
+<div class="bg-yellow-100 text-[#222222] border border-retro-border px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider">Med</div>
+</div>
+<h4 class="font-bold text-sm leading-tight text-[#222222] mb-2">Download Bank CSVs</h4>
+<p class="text-xs text-[#222222]/70 line-clamp-2 mb-3">Get Chase, Amex, and Checking statements for last 3 months.</p>
+<div class="flex items-center justify-between border-t border-[#222222]/10 pt-2">
+<div class="flex items-center gap-1 text-xs text-[#222222]/60">
+<span class="material-symbols-outlined" style="font-size: 14px;">calendar_today</span>
+<span>Oct 10</span>
+</div>
+<div class="size-5 rounded-full bg-purple-100 border border-retro-border flex items-center justify-center text-[8px] font-bold text-[#222222]">AC</div>
+</div>
+</div>
+<div class="flex flex-col items-center justify-center py-8 text-center opacity-60">
+<div class="size-12 bg-white border-2 border-dashed border-[#222222] rounded-lg flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-[#222222]">inventory_2</span>
+</div>
+<p class="text-xs font-bold text-[#222222]">No more tasks</p>
+</div>
+</div>
+<div class="p-2 border-t-2 border-retro-border bg-white">
+<button class="w-full py-2 flex items-center justify-center gap-2 text-xs font-bold text-[#222222]/60 hover:bg-gray-50 hover:text-primary rounded border border-transparent hover:border-primary/20 transition-colors">
+<span class="material-symbols-outlined" style="font-size: 16px;">add</span>
+                        Add Task
+                    </button>
+</div>
+</div>
+</div>
+<div class="flex flex-col w-80 h-full max-h-full opacity-60 hover:opacity-100 transition-opacity">
+<button class="flex flex-col items-center justify-center h-[200px] w-full border-2 border-dashed border-[#222222]/40 bg-white/30 gap-3 group hover:bg-white/50 hover:border-primary">
+<div class="size-12 bg-white border-2 border-[#222222]/40 flex items-center justify-center group-hover:border-primary group-hover:text-primary transition-colors text-[#222222]/60">
+<span class="material-symbols-outlined" style="font-size: 24px;">add</span>
+</div>
+<span class="text-sm font-bold text-[#222222]/60 group-hover:text-primary">Create New Goal Window</span>
+</button>
+</div>
+</div>
+</main>
+<footer class="flex-none bg-white border-t-2 border-retro-border px-4 py-1 flex justify-between items-center text-[11px] font-mono text-[#222222]/60">
+<div class="flex items-center gap-4">
+<span>READY</span>
+<span class="hidden sm:inline">MEM: 640K OK</span>
+</div>
+<div>
+<span>X: 1024 Y: 768</span>
+</div>
+</footer>
+
+</body></html>

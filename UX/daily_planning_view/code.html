@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Personal OS - Daily Planner</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4a8fe3",
+                        "secondary": "#FF8C00", // P2 Orange
+                        "danger": "#FF4444", // P1 Red
+                        "beige-bg": "#F9F4ED", // Requested BG
+                        "retro-white": "#FFFFFF",
+                        "retro-black": "#000000", // Requested pure black for borders
+                        "retro-text": "#222222", // Requested text color
+                        "background-light": "#F9F4ED",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"],
+                    },
+                    boxShadow: {
+                        'retro': '4px 4px 0px 0px #000000',
+                        'retro-sm': '2px 2px 0px 0px #000000',
+                        'retro-hover': '2px 2px 0px 0px #000000',
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem", 
+                        "lg": "0.5rem", 
+                        "xl": "0.75rem", 
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>::-webkit-scrollbar {
+            width: 12px;
+            height: 12px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F9F4ED;border-left: 2px solid #000000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4a8fe3;
+            border: 2px solid #000000;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b7bc4;
+        }.dot-pattern {
+            background-image: radial-gradient(#d1d5db 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="bg-beige-bg font-display text-retro-text min-h-screen flex overflow-hidden selection:bg-primary selection:text-white">
+<div class="relative flex w-full h-screen dot-pattern p-4 md:p-8 gap-6">
+<div class="hidden md:flex flex-col gap-6 w-20 shrink-0 z-10">
+<div class="w-20 h-20 bg-retro-white border-2 border-retro-black shadow-retro flex items-center justify-center rounded-lg cursor-pointer hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-retro-hover transition-all">
+<div class="w-12 h-12 bg-cover bg-center grayscale contrast-125" data-alt="Retro abstract OS logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBxaH4n2mqqmECWyjnfvy4HYz3XLhhuDBWuiidkvOC0u7yLX0LLCExHdqnqIyeaMA5yxHDEEahPjFKQBI-05kKUWMtTl7RRUTmpqwlJKQ_VzJV5vQP18C5EhuMjQk76HZ4TxknjN6ar0T7QljQ3KFOwFXi2FzL0HxITp1B9MhsrzIynJV0ro4HmIyf41brWnE-GoS59f-4VGXXSdnwdm42Nxn9cdiBJNs5U0S0ebCjSHjhQw6zcab2oTaR_g_bTvCXLr0fDTeN5Y10");'></div>
+</div>
+<nav class="flex flex-col gap-4">
+<div class="group relative">
+<button class="w-20 h-20 bg-primary border-2 border-retro-black shadow-retro flex items-center justify-center rounded-lg text-white hover:bg-blue-600 transition-colors active:translate-y-[2px] active:translate-x-[2px] active:shadow-retro-sm">
+<span class="material-symbols-outlined !text-[36px]">rocket_launch</span>
+</button>
+<div class="absolute left-full ml-4 top-1/2 -translate-y-1/2 bg-retro-black text-white px-3 py-2 rounded-none border-2 border-retro-white shadow-retro-sm text-sm font-mono whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50">
+<span class="text-xs text-gray-400 block">G-001</span>
+                    Personal OS
+                </div>
+</div>
+<div class="group relative">
+<button class="w-20 h-20 bg-retro-white border-2 border-retro-black shadow-retro flex items-center justify-center rounded-lg hover:bg-gray-50 transition-colors active:translate-y-[2px] active:translate-x-[2px] active:shadow-retro-sm">
+<span class="material-symbols-outlined !text-[36px] text-retro-text">favorite</span>
+</button>
+<div class="absolute left-full ml-4 top-1/2 -translate-y-1/2 bg-retro-black text-white px-3 py-2 rounded-none border-2 border-retro-white shadow-retro-sm text-sm font-mono whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50">
+<span class="text-xs text-gray-400 block">G-002</span>
+                    Health Kick
+                </div>
+</div>
+<div class="group relative">
+<button class="w-20 h-20 bg-retro-white border-2 border-retro-black shadow-retro flex items-center justify-center rounded-lg hover:bg-gray-50 transition-colors active:translate-y-[2px] active:translate-x-[2px] active:shadow-retro-sm">
+<span class="material-symbols-outlined !text-[36px] text-retro-text">code_blocks</span>
+</button>
+<div class="absolute left-full ml-4 top-1/2 -translate-y-1/2 bg-retro-black text-white px-3 py-2 rounded-none border-2 border-retro-white shadow-retro-sm text-sm font-mono whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50">
+<span class="text-xs text-gray-400 block">G-003</span>
+                    Learn Rust
+                </div>
+</div>
+</nav>
+<div class="mt-auto">
+<button class="w-20 h-20 bg-retro-black border-2 border-retro-black shadow-retro flex items-center justify-center rounded-lg text-white hover:bg-gray-900 transition-colors active:translate-y-[2px] active:translate-x-[2px] active:shadow-retro-sm">
+<span class="material-symbols-outlined !text-[36px]">settings</span>
+</button>
+</div>
+</div>
+<main class="flex-1 flex flex-col min-w-0 h-full max-w-[1200px] mx-auto">
+<div class="flex flex-col h-full bg-retro-white border-2 border-retro-black shadow-retro rounded-lg overflow-hidden relative">
+<header class="h-14 bg-primary border-b-2 border-retro-black flex items-center justify-between px-4 shrink-0 select-none cursor-move">
+<div class="flex items-center gap-3 text-white">
+<div class="w-8 h-8 bg-white border-2 border-black flex items-center justify-center shadow-retro-sm">
+<span class="material-symbols-outlined text-retro-black text-lg font-bold">calendar_month</span>
+</div>
+<h1 class="font-black tracking-wider text-base md:text-lg uppercase drop-shadow-sm">Daily Planner - Oct 24, 2023</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-8 h-8 bg-retro-white border-2 border-retro-black flex items-center justify-center hover:bg-gray-100 active:translate-y-[2px] active:translate-x-[2px] active:shadow-none shadow-retro-sm transition-all">
+<span class="block w-4 h-[3px] bg-retro-black"></span>
+</button>
+<button class="w-8 h-8 bg-retro-white border-2 border-retro-black flex items-center justify-center hover:bg-gray-100 active:translate-y-[2px] active:translate-x-[2px] active:shadow-none shadow-retro-sm transition-all">
+<span class="block w-4 h-4 border-[3px] border-retro-black"></span>
+</button>
+<button class="w-8 h-8 bg-retro-white border-2 border-retro-black flex items-center justify-center hover:bg-danger hover:text-white active:translate-y-[2px] active:translate-x-[2px] active:shadow-none shadow-retro-sm transition-all group">
+<span class="material-symbols-outlined text-lg font-black group-hover:text-white text-retro-black">close</span>
+</button>
+</div>
+</header>
+<div class="flex-1 overflow-y-auto p-4 md:p-8 bg-[#F5F5F5]"> 
+<div class="max-w-5xl mx-auto space-y-10">
+<section>
+<div class="flex items-center justify-between mb-5">
+<h2 class="text-2xl font-black tracking-tighter border-l-[6px] border-primary pl-4 uppercase text-retro-text">Doing Now</h2>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-green-500 animate-pulse border border-black"></div>
+<span class="font-mono text-xs font-bold bg-retro-black text-white px-2 py-1 rounded border border-black shadow-retro-sm">ACTIVE</span>
+</div>
+</div>
+<div class="bg-white border-2 border-retro-black shadow-retro p-0 flex flex-col md:flex-row group transition-transform duration-200">
+<div class="p-6 md:p-8 flex-1 flex flex-col gap-5">
+<div class="flex items-start justify-between">
+<div class="flex gap-3 items-center">
+<span class="font-mono text-sm font-bold text-gray-500 bg-gray-100 px-2 py-1 border border-retro-black rounded-sm">T-1042</span>
+<span class="bg-danger text-white text-xs font-bold px-3 py-1 rounded-full border border-retro-black shadow-sm">P1</span>
+<span class="bg-blue-100 text-primary text-xs font-bold px-3 py-1 rounded-full border border-primary">DEV</span>
+</div>
+<button class="text-retro-text hover:bg-gray-100 border border-transparent hover:border-retro-black rounded p-1 transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+<div class="space-y-2">
+<h3 class="text-2xl md:text-3xl font-black leading-tight text-retro-text">Design Database Schema for MVP</h3>
+<p class="text-retro-text/80 text-base font-medium leading-relaxed max-w-2xl">
+                                        Define tables for users, goals, and daily logs. Ensure strict foreign key constraints to maintain hierarchy integrity.
+                                    </p>
+</div>
+<div class="mt-auto space-y-3 pt-4">
+<div class="flex justify-between text-xs font-bold font-mono tracking-wider">
+<span>PROGRESS</span>
+<span>65% (3.5/5h)</span>
+</div>
+<div class="h-6 w-full bg-white border-2 border-retro-black rounded-full overflow-hidden relative shadow-inner">
+<div class="absolute top-0 left-0 h-full bg-[url('https://www.transparenttextures.com/patterns/diagonal-stripes.png')] opacity-10 w-full z-10 pointer-events-none"></div>
+<div class="h-full bg-primary border-r-2 border-retro-black" style="width: 65%;"></div>
+</div>
+</div>
+</div>
+<div class="relative w-full md:w-64 bg-gray-100 border-t-2 md:border-t-0 md:border-l-2 border-retro-black flex flex-col shrink-0">
+<div class="h-40 md:h-full bg-cover bg-center grayscale-[20%] contrast-125" data-alt="Abstract database schema diagram" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBJv0OF9Kh2dWyKQB7U76ZU4etNVL-h6m2dn4-b4Tz9QphMs6AjB8HJiRdbd_kQ3CLFGu8x5cNTr-8kbt3O_wBqcl7tp_YruaCT_maj6-jWyY99v2-ifR6Mj6zi_8nQuCekSU39-9oz-V6tUQQplFOijWDf8oeKF8_fLe44o5PJaudPYGXV-uLkXEt5DT3wSAGwzssUPZe3dxl1wpkPpzVv8sQ-WQD5ZZwP_kaR3CMqXHGU6RmyUrNQGoyYADX9_IZlWoVlWcLm4iA');"></div>
+<div class="p-4 bg-white border-t-2 border-retro-black flex justify-center">
+<button class="flex items-center gap-2 bg-retro-black text-white px-6 py-3 rounded font-bold text-sm shadow-retro hover:-translate-y-1 hover:shadow-retro-hover active:translate-y-0 active:shadow-none transition-all w-full justify-center border-2 border-transparent">
+<span class="material-symbols-outlined text-lg">play_arrow</span>
+                                        RESUME
+                                    </button>
+</div>
+</div>
+</div>
+</section>
+<section>
+<div class="flex items-center justify-between mb-5 pt-6 border-t-4 border-double border-gray-300">
+<h2 class="text-xl font-black tracking-tight border-l-[6px] border-gray-400 pl-4 uppercase text-gray-700">Scheduled</h2>
+<span class="font-mono text-xs font-bold bg-gray-200 text-retro-black border border-retro-black px-2 py-1 rounded shadow-retro-sm">2 PENDING</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="bg-white border-2 border-retro-black shadow-retro p-5 flex flex-col gap-4 hover:-translate-y-1 transition-transform duration-200">
+<div class="flex items-center justify-between">
+<span class="font-mono text-xs font-bold text-gray-500 bg-gray-100 px-2 py-0.5 border border-gray-300 rounded-sm">T-1044</span>
+<span class="bg-secondary text-white text-xs font-bold px-2 py-0.5 rounded-full border border-retro-black shadow-sm">P2</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-retro-text mb-1">Client Sync: Q4 Roadmap</h3>
+<div class="flex items-center gap-2 text-sm text-gray-600 font-medium bg-beige-bg px-2 py-1 rounded border border-retro-black border-dashed w-fit">
+<span class="material-symbols-outlined text-base">schedule</span>
+<span>14:00 - 15:00</span>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-[10px] font-bold font-mono text-gray-400">
+<span>EST: 1h</span>
+<span>0%</span>
+</div>
+<div class="h-3 w-full bg-gray-100 border-2 border-retro-black rounded-full overflow-hidden">
+<div class="h-full bg-secondary" style="width: 0%;"></div>
+</div>
+</div>
+<div class="mt-2 flex gap-3 pt-2 border-t border-gray-100">
+<button class="flex-1 border-2 border-retro-black py-2 rounded font-bold text-xs hover:bg-gray-100 flex items-center justify-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-sm">edit</span>
+                                        Edit
+                                    </button>
+<button class="flex-1 border-2 border-retro-black bg-primary text-white py-2 rounded font-bold text-xs hover:bg-blue-600 flex items-center justify-center gap-1 shadow-retro-sm active:translate-y-[1px] active:translate-x-[1px] active:shadow-none transition-all">
+<span class="material-symbols-outlined text-sm">check</span>
+                                        Done
+                                    </button>
+</div>
+</div>
+<div class="bg-white border-2 border-retro-black shadow-retro p-5 flex flex-col gap-4 hover:-translate-y-1 transition-transform duration-200">
+<div class="flex items-center justify-between">
+<span class="font-mono text-xs font-bold text-gray-500 bg-gray-100 px-2 py-0.5 border border-gray-300 rounded-sm">T-1045</span>
+<span class="bg-secondary text-white text-xs font-bold px-2 py-0.5 rounded-full border border-retro-black shadow-sm">P2</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-retro-text mb-1">Review PRs: Auth v2</h3>
+<div class="flex items-center gap-2 text-sm text-gray-600 font-medium bg-beige-bg px-2 py-1 rounded border border-retro-black border-dashed w-fit">
+<span class="material-symbols-outlined text-base">schedule</span>
+<span>16:30 - 17:30</span>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-[10px] font-bold font-mono text-gray-400">
+<span>EST: 2h</span>
+<span>0%</span>
+</div>
+<div class="h-3 w-full bg-gray-100 border-2 border-retro-black rounded-full overflow-hidden">
+<div class="h-full bg-secondary" style="width: 0%;"></div>
+</div>
+</div>
+<div class="mt-2 flex gap-3 pt-2 border-t border-gray-100">
+<button class="flex-1 border-2 border-retro-black py-2 rounded font-bold text-xs hover:bg-gray-100 flex items-center justify-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-sm">edit</span>
+                                        Edit
+                                    </button>
+<button class="flex-1 border-2 border-retro-black bg-primary text-white py-2 rounded font-bold text-xs hover:bg-blue-600 flex items-center justify-center gap-1 shadow-retro-sm active:translate-y-[1px] active:translate-x-[1px] active:shadow-none transition-all">
+<span class="material-symbols-outlined text-sm">check</span>
+                                        Done
+                                    </button>
+</div>
+</div>
+</div>
+</section>
+<section class="pt-6 border-t-4 border-double border-gray-300">
+<div class="bg-[#FFFDE7] border-2 border-retro-black shadow-retro p-6 relative group hover:-translate-y-0.5 transition-transform">
+<div class="absolute -top-3 -left-2 bg-retro-black text-white text-xs font-bold font-mono px-3 py-1 rotate-[-2deg] shadow-sm border border-white">QUICK NOTES</div>
+<div class="font-mono text-sm leading-7 mt-2 text-retro-text">
+<div class="flex items-start gap-2">
+<span class="text-primary font-bold">&gt;</span>
+<p>Don't forget to push the latest commit before the sync.</p>
+</div>
+<div class="flex items-start gap-2">
+<span class="text-primary font-bold">&gt;</span>
+<p>Check email regarding the new server costs.</p>
+</div>
+<div class="flex items-start gap-2 opacity-50">
+<span class="text-gray-400 font-bold">&gt;</span>
+<p class="line-through decoration-2">Buy coffee beans.</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+<footer class="h-9 bg-gray-200 border-t-2 border-retro-black flex items-center px-4 justify-between text-xs font-mono text-retro-text shrink-0 select-none">
+<div class="flex gap-4">
+<span class="border border-gray-400 px-2 bg-gray-100 shadow-sm">MEM: 640K OK</span>
+<span class="border border-gray-400 px-2 bg-gray-100 shadow-sm">MODE: PROD</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-green-500 border border-black"></div>
+                    ONLINE
+                </div>
+</footer>
+</div>
+</main>
+</div>
+<div class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-retro-white border-2 border-retro-black shadow-retro rounded-full px-6 py-3 flex items-center gap-6 md:hidden z-50">
+<button class="text-primary hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">rocket_launch</span>
+</button>
+<button class="text-retro-text hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">calendar_month</span>
+</button>
+<button class="text-retro-text hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+<button class="text-retro-text hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+
+</body></html>

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>System Calendar View</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+            extend: {
+                colors: {
+                "system-primary": "#4A90E2",
+                "system-success": "#6FCF97",
+                "system-warning": "#F5A25D",
+                "calendar-bg": "#F9F4ED",
+                "background-light": "#f6f8f6",
+                "background-dark": "#102216",
+                "retro-beige": "#EFE8D8",
+                "retro-border": "#0d1b12",
+                },
+                fontFamily: {
+                "display": ["Inter", "sans-serif"]
+                },
+                borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem", "retro": "0.25rem"},
+                boxShadow: {
+                    'retro': '4px 4px 0px 0px #0d1b12',
+                    'retro-sm': '2px 2px 0px 0px #0d1b12',
+                    'retro-hover': '2px 2px 0px 0px #0d1b12',
+                    'retro-active': '0px 0px 0px 0px #0d1b12',
+                },
+                translate: {
+                    'retro-pressed': '2px',
+                    'retro-pressed-lg': '4px',
+                }
+            },
+            },
+        }
+    </script>
+<style>::-webkit-scrollbar {
+            width: 12px;
+            height: 12px;
+            background: #e7f3eb;
+            border-left: 2px solid #0d1b12;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #fff;
+            border: 2px solid #0d1b12;
+            box-shadow: inset -1px -1px 0px 0px #ccc;
+        }
+        ::-webkit-scrollbar-button {
+            background: #fff;
+            border: 2px solid #0d1b12;
+            height: 12px;
+        }.bg-pattern {
+            background-image: radial-gradient(#0d1b12 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.1;
+        }
+    </style>
+</head>
+<body class="bg-retro-beige font-display text-retro-border overflow-hidden h-screen flex flex-col">
+<nav class="h-10 bg-white border-b-2 border-retro-border flex items-center justify-between px-4 shrink-0 z-50">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2 font-bold text-lg select-none">
+<span class="material-symbols-outlined">grid_view</span>
+<span>Personal OS <span class="text-xs font-normal opacity-60">v1.4</span></span>
+</div>
+<div class="hidden md:flex gap-4 text-sm font-medium">
+<button class="hover:underline">File</button>
+<button class="hover:underline">Edit</button>
+<button class="hover:underline">View</button>
+<button class="hover:underline">System</button>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 px-3 py-1 bg-system-success/20 border-2 border-retro-border rounded-full text-xs font-bold shadow-retro-sm">
+<span class="w-2 h-2 rounded-full bg-system-success animate-pulse"></span>
+            SYSTEM ONLINE
+        </div>
+<span class="font-mono text-sm font-bold">14:42 PM</span>
+</div>
+</nav>
+<main class="flex-1 relative p-4 md:p-8 flex gap-8 items-start justify-center overflow-auto">
+<div class="absolute inset-0 bg-pattern pointer-events-none z-0"></div>
+<div class="relative bg-calendar-bg border-2 border-retro-border shadow-retro w-full max-w-6xl flex flex-col z-10 h-[85vh] rounded-lg overflow-hidden group/window">
+<div class="h-10 bg-retro-border text-white flex items-center justify-between px-3 select-none cursor-move">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+<h2 class="font-bold text-sm tracking-wide uppercase">System_Calendar.exe</h2>
+</div>
+<div class="flex gap-2">
+<button class="w-5 h-5 bg-white border border-retro-border flex items-center justify-center hover:bg-gray-200 text-black shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] active:shadow-none active:translate-y-[1px] active:translate-x-[1px] transition-all">
+<span class="material-symbols-outlined text-[14px]">remove</span>
+</button>
+<button class="w-5 h-5 bg-white border border-retro-border flex items-center justify-center hover:bg-gray-200 text-black shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] active:shadow-none active:translate-y-[1px] active:translate-x-[1px] transition-all">
+<span class="material-symbols-outlined text-[14px]">check_box_outline_blank</span>
+</button>
+<button class="w-5 h-5 bg-white border border-retro-border flex items-center justify-center hover:bg-red-500 hover:text-white hover:border-white transition-colors text-black shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] active:shadow-none active:translate-y-[1px] active:translate-x-[1px]">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+</div>
+</div>
+<div class="border-b-2 border-retro-border bg-calendar-bg p-3 flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-2">
+<button class="flex items-center justify-center w-10 h-10 bg-white border-2 border-retro-border shadow-retro-sm active:shadow-retro-active active:translate-x-retro-pressed active:translate-y-retro-pressed transition-all rounded hover:bg-gray-50">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<div class="px-6 py-2 bg-white border-2 border-retro-border shadow-inner min-w-[200px] text-center">
+<span class="text-xl font-black uppercase tracking-tight">October 1999</span>
+</div>
+<button class="flex items-center justify-center w-10 h-10 bg-white border-2 border-retro-border shadow-retro-sm active:shadow-retro-active active:translate-x-retro-pressed active:translate-y-retro-pressed transition-all rounded hover:bg-gray-50">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+<button class="ml-2 px-4 h-10 bg-white border-2 border-retro-border shadow-retro-sm active:shadow-retro-active active:translate-x-retro-pressed active:translate-y-retro-pressed transition-all rounded text-sm font-bold hover:bg-gray-50">
+                    Today
+                </button>
+</div>
+<div class="flex gap-2">
+<div class="flex items-center gap-2 px-3 py-1 bg-white border border-retro-border rounded">
+<div class="w-3 h-3 bg-system-primary border border-retro-border"></div>
+<span class="text-xs font-bold uppercase">Work</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-1 bg-white border border-retro-border rounded">
+<div class="w-3 h-3 bg-system-success border border-retro-border"></div>
+<span class="text-xs font-bold uppercase">Health</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-1 bg-white border border-retro-border rounded">
+<div class="w-3 h-3 bg-system-warning border border-retro-border"></div>
+<span class="text-xs font-bold uppercase">Personal</span>
+</div>
+</div>
+</div>
+<div class="flex flex-1 overflow-hidden">
+<div class="flex-1 overflow-y-auto bg-calendar-bg p-4">
+<div class="grid grid-cols-7 gap-2 h-full min-h-[500px]">
+<div class="text-center font-bold text-sm uppercase tracking-wider py-2">Sun</div>
+<div class="text-center font-bold text-sm uppercase tracking-wider py-2">Mon</div>
+<div class="text-center font-bold text-sm uppercase tracking-wider py-2">Tue</div>
+<div class="text-center font-bold text-sm uppercase tracking-wider py-2">Wed</div>
+<div class="text-center font-bold text-sm uppercase tracking-wider py-2">Thu</div>
+<div class="text-center font-bold text-sm uppercase tracking-wider py-2">Fri</div>
+<div class="text-center font-bold text-sm uppercase tracking-wider py-2">Sat</div>
+<div class="border-2 border-retro-border/20 bg-white/50 p-1 opacity-60 min-h-[100px] flex flex-col gap-1">
+<span class="font-mono font-bold text-sm p-1 text-gray-400">26</span>
+</div>
+<div class="border-2 border-retro-border/20 bg-white/50 p-1 opacity-60 min-h-[100px] flex flex-col gap-1">
+<span class="font-mono font-bold text-sm p-1 text-gray-400">27</span>
+</div>
+<div class="border-2 border-retro-border/20 bg-white/50 p-1 opacity-60 min-h-[100px] flex flex-col gap-1">
+<span class="font-mono font-bold text-sm p-1 text-gray-400">28</span>
+</div>
+<div class="border-2 border-retro-border/20 bg-white/50 p-1 opacity-60 min-h-[100px] flex flex-col gap-1">
+<span class="font-mono font-bold text-sm p-1 text-gray-400">29</span>
+</div>
+<div class="border-2 border-retro-border/20 bg-white/50 p-1 opacity-60 min-h-[100px] flex flex-col gap-1">
+<span class="font-mono font-bold text-sm p-1 text-gray-400">30</span>
+</div>
+<div class="border-2 border-retro-border bg-white p-1 min-h-[100px] flex flex-col gap-1 hover:bg-green-50 transition-colors cursor-pointer group shadow-[2px_2px_0px_0px_rgba(0,0,0,0.05)] hover:shadow-retro-sm">
+<span class="font-mono font-bold text-sm p-1 w-full flex justify-between">
+                                1
+                                <span class="opacity-0 group-hover:opacity-100 material-symbols-outlined text-[16px]">add</span>
+</span>
+</div>
+<div class="border-2 border-retro-border bg-white p-1 min-h-[100px] flex flex-col gap-1 hover:bg-green-50 transition-colors cursor-pointer group shadow-[2px_2px_0px_0px_rgba(0,0,0,0.05)] hover:shadow-retro-sm">
+<span class="font-mono font-bold text-sm p-1 w-full flex justify-between">2</span>
+<div class="bg-system-primary border border-retro-border px-1 py-0.5 text-[10px] font-bold truncate shadow-[1px_1px_0px_0px_#000] text-white">
+                                Quarterly Review
+                            </div>
+</div>
+<div class="border-2 border-retro-border bg-white p-1 min-h-[100px] flex flex-col gap-1 hover:bg-green-50 transition-colors cursor-pointer group shadow-[2px_2px_0px_0px_rgba(0,0,0,0.05)] hover:shadow-retro-sm">
+<span class="font-mono font-bold text-sm p-1 w-full flex justify-between">3</span>
+</div>
+<div class="border-2 border-retro-border bg-white p-1 min-h-[100px] flex flex-col gap-1 hover:bg-green-50 transition-colors cursor-pointer group shadow-[2px_2px_0px_0px_rgba(0,0,0,0.05)] hover:shadow-retro-sm">
+<span class="font-mono font-bold text-sm p-1 w-full flex justify-between">4</span>
+<div class="bg-system-success border border-retro-border px-1 py-0.5 text-[10px] font-bold truncate shadow-[1px_1px_0px_0px_#000] text-retro-border">
+                                Gym: Leg Day
+                            </div>
+</div>
+<div class="border-2 border-retro-border bg-[#dcfce7] relative p-1 min-h-[100px] flex flex-col gap-1 hover:bg-green-100 transition-colors cursor-pointer group shadow-inner">
+<div class="absolute top-0 right-0 p-1">
+<span class="material-symbols-outlined text-system-success text-[16px]">star</span>
+</div>
+<span class="font-mono font-bold text-sm p-1 bg-retro-border text-white w-6 h-6 flex items-center justify-center rounded-full">5</span>
+<div class="bg-system-warning border border-retro-border px-1 py-0.5 text-[10px] font-bold truncate shadow-[1px_1px_0px_0px_#000] text-retro-border">
+                                Mom's Birthday
+                            </div>
+<div class="bg-system-primary border border-retro-border px-1 py-0.5 text-[10px] font-bold truncate shadow-[1px_1px_0px_0px_#000] text-white">
+                                Ship Project X
+                            </div>
+</div>
+<div class="border-2 border-retro-border bg-white p-1 min-h-[100px] flex flex-col gap-1 hover:bg-green-50 transition-colors cursor-pointer group shadow-[2px_2px_0px_0px_rgba(0,0,0,0.05)] hover:shadow-retro-sm">
+<span class="font-mono font-bold text-sm p-1 w-full flex justify-between">6</span>
+<div class="bg-system-success border border-retro-border px-1 py-0.5 text-[10px] font-bold truncate shadow-[1px_1px_0px_0px_#000] text-retro-border">
+                                Morning Run
+                            </div>
+</div>
+<div class="border-2 border-retro-border bg-white p-1 min-h-[100px] flex flex-col gap-1 hover:bg-green-50 transition-colors cursor-pointer group shadow-[2px_2px_0px_0px_rgba(0,0,0,0.05)] hover:shadow-retro-sm">
+<span class="font-mono font-bold text-sm p-1 w-full flex justify-between">7</span>
+</div>
+<div class="border-2 border-retro-border bg-white p-1 min-h-[100px] flex flex-col gap-1 hover:bg-green-50 transition-colors cursor-pointer group shadow-[2px_2px_0px_0px_rgba(0,0,0,0.05)] hover:shadow-retro-sm">
+<span class="font-mono font-bold text-sm p-1 w-full flex justify-between">8</span>
+</div>
+<div class="border-2 border-retro-border bg-white p-1 min-h-[100px] flex flex-col gap-1 hover:bg-green-50 transition-colors cursor-pointer group shadow-[2px_2px_0px_0px_rgba(0,0,0,0.05)] hover:shadow-retro-sm">
+<span class="font-mono font-bold text-sm p-1 w-full flex justify-between">9</span>
+<div class="bg-system-primary border border-retro-border px-1 py-0.5 text-[10px] font-bold truncate shadow-[1px_1px_0px_0px_#000] text-white">
+                                Design Review
+                            </div>
+<div class="bg-system-primary border border-retro-border px-1 py-0.5 text-[10px] font-bold truncate shadow-[1px_1px_0px_0px_#000] text-white">
+                                Client Call
+                            </div>
+<div class="bg-system-success border border-retro-border px-1 py-0.5 text-[10px] font-bold truncate shadow-[1px_1px_0px_0px_#000] text-retro-border">
+                                Gym
+                            </div>
+</div>
+<div class="border-2 border-retro-border bg-white p-1 min-h-[100px] flex flex-col gap-1 hover:bg-green-50 transition-colors cursor-pointer group shadow-[2px_2px_0px_0px_rgba(0,0,0,0.05)] hover:shadow-retro-sm">
+<span class="font-mono font-bold text-sm p-1 w-full flex justify-between">10</span>
+</div>
+<div class="border-2 border-retro-border bg-white p-1 min-h-[100px] flex flex-col gap-1 hover:bg-green-50 transition-colors cursor-pointer group shadow-[2px_2px_0px_0px_rgba(0,0,0,0.05)] hover:shadow-retro-sm">
+<span class="font-mono font-bold text-sm p-1 w-full flex justify-between">11</span>
+<div class="bg-system-warning border border-retro-border px-1 py-0.5 text-[10px] font-bold truncate shadow-[1px_1px_0px_0px_#000] text-retro-border">
+                                Grocery Shopping
+                            </div>
+</div>
+<div class="border-2 border-retro-border bg-white p-1 min-h-[100px] flex flex-col gap-1 hover:bg-green-50 transition-colors cursor-pointer group shadow-[2px_2px_0px_0px_rgba(0,0,0,0.05)] hover:shadow-retro-sm">
+<span class="font-mono font-bold text-sm p-1 w-full flex justify-between">12</span>
+</div>
+<div class="border-2 border-retro-border bg-white p-1 min-h-[100px] flex flex-col gap-1 hover:bg-green-50 transition-colors cursor-pointer group shadow-[2px_2px_0px_0px_rgba(0,0,0,0.05)] hover:shadow-retro-sm">
+<span class="font-mono font-bold text-sm p-1 w-full flex justify-between">13</span>
+<div class="bg-system-success border border-retro-border px-1 py-0.5 text-[10px] font-bold truncate shadow-[1px_1px_0px_0px_#000] text-retro-border">
+                                Hike
+                            </div>
+</div>
+<div class="border-2 border-retro-border bg-white p-1 min-h-[100px] flex flex-col gap-1 hover:bg-green-50 transition-colors cursor-pointer group shadow-[2px_2px_0px_0px_rgba(0,0,0,0.05)] hover:shadow-retro-sm">
+<span class="font-mono font-bold text-sm p-1 w-full flex justify-between">14</span>
+</div>
+<div class="border-2 border-retro-border bg-white p-1 min-h-[100px] flex flex-col gap-1 hover:bg-green-50 transition-colors cursor-pointer group shadow-[2px_2px_0px_0px_rgba(0,0,0,0.05)] hover:shadow-retro-sm">
+<span class="font-mono font-bold text-sm p-1 w-full flex justify-between">15</span>
+</div>
+<div class="border-2 border-retro-border bg-white p-1 min-h-[100px] flex flex-col gap-1 hover:bg-green-50 transition-colors cursor-pointer group shadow-[2px_2px_0px_0px_rgba(0,0,0,0.05)] hover:shadow-retro-sm">
+<span class="font-mono font-bold text-sm p-1 w-full flex justify-between">16</span>
+<div class="bg-system-primary border border-retro-border px-1 py-0.5 text-[10px] font-bold truncate shadow-[1px_1px_0px_0px_#000] text-white">
+                                Team Sync
+                            </div>
+</div>
+<div class="border-2 border-retro-border bg-white p-1 min-h-[100px] flex flex-col gap-1 hover:bg-green-50 transition-colors cursor-pointer group shadow-[2px_2px_0px_0px_rgba(0,0,0,0.05)] hover:shadow-retro-sm">
+<span class="font-mono font-bold text-sm p-1 w-full flex justify-between">17</span>
+</div>
+<div class="border-2 border-retro-border bg-white p-1 min-h-[100px] flex flex-col gap-1 hover:bg-green-50 transition-colors cursor-pointer group shadow-[2px_2px_0px_0px_rgba(0,0,0,0.05)] hover:shadow-retro-sm">
+<span class="font-mono font-bold text-sm p-1 w-full flex justify-between">18</span>
+<div class="bg-system-success border border-retro-border px-1 py-0.5 text-[10px] font-bold truncate shadow-[1px_1px_0px_0px_#000] text-retro-border">
+                                Yoga
+                            </div>
+</div>
+<div class="border-2 border-retro-border bg-white p-1 min-h-[100px] flex flex-col gap-1 hover:bg-green-50 transition-colors cursor-pointer group shadow-[2px_2px_0px_0px_rgba(0,0,0,0.05)] hover:shadow-retro-sm">
+<span class="font-mono font-bold text-sm p-1 w-full flex justify-between">19</span>
+</div>
+<div class="border-2 border-retro-border bg-white p-1 min-h-[100px] flex flex-col gap-1 hover:bg-green-50 transition-colors cursor-pointer group shadow-[2px_2px_0px_0px_rgba(0,0,0,0.05)] hover:shadow-retro-sm">
+<span class="font-mono font-bold text-sm p-1 w-full flex justify-between">20</span>
+<div class="bg-system-warning border border-retro-border px-1 py-0.5 text-[10px] font-bold truncate shadow-[1px_1px_0px_0px_#000] text-retro-border">
+                                Date Night
+                            </div>
+</div>
+<div class="border-2 border-retro-border bg-white p-1 min-h-[100px] flex flex-col gap-1 hover:bg-green-50 transition-colors cursor-pointer group shadow-[2px_2px_0px_0px_rgba(0,0,0,0.05)] hover:shadow-retro-sm">
+<span class="font-mono font-bold text-sm p-1 w-full flex justify-between">21</span>
+</div>
+<div class="border-2 border-retro-border bg-white p-1 min-h-[100px] flex flex-col gap-1 hover:bg-green-50 transition-colors cursor-pointer group shadow-[2px_2px_0px_0px_rgba(0,0,0,0.05)] hover:shadow-retro-sm">
+<span class="font-mono font-bold text-sm p-1 w-full flex justify-between">22</span>
+</div>
+<div class="border-2 border-retro-border bg-white p-1 min-h-[100px] flex flex-col gap-1 hover:bg-green-50 transition-colors cursor-pointer group shadow-[2px_2px_0px_0px_rgba(0,0,0,0.05)] hover:shadow-retro-sm">
+<span class="font-mono font-bold text-sm p-1 w-full flex justify-between">23</span>
+<div class="bg-system-primary border border-retro-border px-1 py-0.5 text-[10px] font-bold truncate shadow-[1px_1px_0px_0px_#000] text-white">
+                                Sprint Planning
+                            </div>
+</div>
+<div class="border-2 border-retro-border bg-white p-1 min-h-[100px] flex flex-col gap-1 hover:bg-green-50 transition-colors cursor-pointer group shadow-[2px_2px_0px_0px_rgba(0,0,0,0.05)] hover:shadow-retro-sm">
+<span class="font-mono font-bold text-sm p-1 w-full flex justify-between">24</span>
+</div>
+<div class="border-2 border-retro-border bg-white p-1 min-h-[100px] flex flex-col gap-1 hover:bg-green-50 transition-colors cursor-pointer group shadow-[2px_2px_0px_0px_rgba(0,0,0,0.05)] hover:shadow-retro-sm">
+<span class="font-mono font-bold text-sm p-1 w-full flex justify-between">25</span>
+<div class="bg-system-success border border-retro-border px-1 py-0.5 text-[10px] font-bold truncate shadow-[1px_1px_0px_0px_#000] text-retro-border">
+                                Cardio
+                            </div>
+</div>
+<div class="border-2 border-retro-border bg-white p-1 min-h-[100px] flex flex-col gap-1 hover:bg-green-50 transition-colors cursor-pointer group shadow-[2px_2px_0px_0px_rgba(0,0,0,0.05)] hover:shadow-retro-sm">
+<span class="font-mono font-bold text-sm p-1 w-full flex justify-between">26</span>
+</div>
+<div class="border-2 border-retro-border bg-white p-1 min-h-[100px] flex flex-col gap-1 hover:bg-green-50 transition-colors cursor-pointer group shadow-[2px_2px_0px_0px_rgba(0,0,0,0.05)] hover:shadow-retro-sm">
+<span class="font-mono font-bold text-sm p-1 w-full flex justify-between">27</span>
+</div>
+<div class="border-2 border-retro-border bg-white p-1 min-h-[100px] flex flex-col gap-1 hover:bg-green-50 transition-colors cursor-pointer group shadow-[2px_2px_0px_0px_rgba(0,0,0,0.05)] hover:shadow-retro-sm">
+<span class="font-mono font-bold text-sm p-1 w-full flex justify-between">28</span>
+</div>
+<div class="border-2 border-retro-border bg-white p-1 min-h-[100px] flex flex-col gap-1 hover:bg-green-50 transition-colors cursor-pointer group shadow-[2px_2px_0px_0px_rgba(0,0,0,0.05)] hover:shadow-retro-sm">
+<span class="font-mono font-bold text-sm p-1 w-full flex justify-between">29</span>
+<div class="bg-system-primary border border-retro-border px-1 py-0.5 text-[10px] font-bold truncate shadow-[1px_1px_0px_0px_#000] text-white">
+                                Pay Rent
+                            </div>
+</div>
+<div class="border-2 border-retro-border bg-white p-1 min-h-[100px] flex flex-col gap-1 hover:bg-green-50 transition-colors cursor-pointer group shadow-[2px_2px_0px_0px_rgba(0,0,0,0.05)] hover:shadow-retro-sm">
+<span class="font-mono font-bold text-sm p-1 w-full flex justify-between">30</span>
+</div>
+<div class="border-2 border-retro-border bg-white p-1 min-h-[100px] flex flex-col gap-1 hover:bg-green-50 transition-colors cursor-pointer group shadow-[2px_2px_0px_0px_rgba(0,0,0,0.05)] hover:shadow-retro-sm">
+<span class="font-mono font-bold text-sm p-1 w-full flex justify-between">31</span>
+<div class="bg-system-warning border border-retro-border px-1 py-0.5 text-[10px] font-bold truncate shadow-[1px_1px_0px_0px_#000] text-retro-border">
+                                Halloween Party
+                            </div>
+</div>
+</div>
+</div>
+<div class="w-80 border-l-2 border-retro-border bg-calendar-bg flex flex-col shrink-0">
+<div class="p-4 border-b-2 border-retro-border bg-white sticky top-0">
+<div class="flex items-center justify-between mb-2">
+<h3 class="text-lg font-black uppercase">Oct 5th, 1999</h3>
+<span class="material-symbols-outlined text-retro-border">push_pin</span>
+</div>
+<div class="text-xs font-medium text-gray-500 mb-2">3 Tasks Scheduled</div>
+<div class="flex gap-2">
+<div class="h-1.5 flex-1 bg-gray-200 rounded-full overflow-hidden border border-retro-border">
+<div class="h-full bg-system-success w-2/3"></div>
+</div>
+<span class="text-[10px] font-bold">66%</span>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto p-4 space-y-3">
+<div class="flex gap-3 relative group">
+<div class="w-12 text-xs font-bold text-gray-500 pt-1 text-right shrink-0">08:00</div>
+<div class="flex-1 p-2 bg-white border-2 border-dashed border-gray-300 min-h-[40px] rounded group-hover:border-retro-border transition-colors"></div>
+</div>
+<div class="flex gap-3 relative">
+<div class="w-12 text-xs font-bold text-gray-500 pt-1 text-right shrink-0">09:00</div>
+<div class="flex-1 bg-system-success border-2 border-retro-border shadow-retro-sm p-2 rounded cursor-pointer hover:brightness-110 active:translate-y-retro-pressed active:shadow-retro-active transition-all">
+<div class="text-xs font-bold mb-1">Morning Run</div>
+<div class="text-[10px] opacity-80">5km - Zone 2</div>
+</div>
+</div>
+<div class="flex gap-3 relative">
+<div class="w-12 text-xs font-bold text-gray-500 pt-1 text-right shrink-0">10:00</div>
+<div class="flex-1 p-2 bg-white border-2 border-dashed border-gray-300 min-h-[40px] rounded hover:border-retro-border transition-colors"></div>
+</div>
+<div class="flex gap-3 relative">
+<div class="w-12 text-xs font-bold text-gray-500 pt-1 text-right shrink-0">11:00</div>
+<div class="flex-1 bg-system-primary border-2 border-retro-border shadow-retro-sm p-2 rounded cursor-pointer hover:brightness-110 active:translate-y-retro-pressed active:shadow-retro-active transition-all text-white">
+<div class="text-xs font-bold mb-1">Ship Project X</div>
+<div class="text-[10px] opacity-80 text-white/90">Deployment &amp; Testing</div>
+</div>
+</div>
+<div class="flex gap-3 relative">
+<div class="w-12 text-xs font-bold text-gray-500 pt-1 text-right shrink-0">12:00</div>
+<div class="flex-1 p-2 bg-white border-2 border-dashed border-gray-300 min-h-[40px] rounded hover:border-retro-border transition-colors"></div>
+</div>
+<div class="flex gap-3 relative">
+<div class="w-12 text-xs font-bold text-gray-500 pt-1 text-right shrink-0">13:00</div>
+<div class="flex-1 p-2 bg-white border-2 border-dashed border-gray-300 min-h-[40px] rounded hover:border-retro-border transition-colors"></div>
+</div>
+<div class="flex gap-3 relative">
+<div class="w-12 text-xs font-bold text-gray-500 pt-1 text-right shrink-0">14:00</div>
+<div class="flex-1 p-2 bg-white border-2 border-dashed border-gray-300 min-h-[40px] rounded hover:border-retro-border transition-colors"></div>
+</div>
+<div class="flex gap-3 relative">
+<div class="w-12 text-xs font-bold text-gray-500 pt-1 text-right shrink-0">19:00</div>
+<div class="flex-1 bg-system-warning border-2 border-retro-border shadow-retro-sm p-2 rounded cursor-pointer hover:brightness-110 active:translate-y-retro-pressed active:shadow-retro-active transition-all">
+<div class="text-xs font-bold mb-1">Mom's Birthday</div>
+<div class="text-[10px] opacity-80">Dinner at Mario's</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="hidden xl:flex flex-col w-72 bg-white border-2 border-retro-border shadow-retro z-20 rounded-lg absolute right-8 top-8 h-[600px]">
+<div class="h-8 bg-gradient-to-r from-gray-700 to-gray-800 border-b-2 border-retro-border flex items-center justify-between px-2 cursor-move">
+<span class="text-white text-xs font-bold uppercase tracking-wider">Unscheduled_Tasks.txt</span>
+<span class="material-symbols-outlined text-white text-[14px]">close</span>
+</div>
+<div class="p-4 bg-[#f8fcf9] flex-1 overflow-y-auto">
+<div class="mb-4">
+<p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Backlog Items</p>
+<div class="space-y-3">
+<div class="bg-white p-3 border-2 border-retro-border shadow-[2px_2px_0px_0px_#000] cursor-grab active:cursor-grabbing hover:bg-gray-50 active:shadow-none active:translate-x-[2px] active:translate-y-[2px] transition-all group">
+<div class="flex justify-between items-start mb-1">
+<span class="text-xs font-bold">Renew Passport</span>
+<span class="material-symbols-outlined text-[14px] text-gray-400 group-hover:text-retro-border">drag_indicator</span>
+</div>
+<div class="flex gap-1 mt-2">
+<span class="px-1.5 py-0.5 bg-system-warning border border-retro-border text-[10px] font-bold rounded">Personal</span>
+</div>
+</div>
+<div class="bg-white p-3 border-2 border-retro-border shadow-[2px_2px_0px_0px_#000] cursor-grab active:cursor-grabbing hover:bg-gray-50 active:shadow-none active:translate-x-[2px] active:translate-y-[2px] transition-all group">
+<div class="flex justify-between items-start mb-1">
+<span class="text-xs font-bold">Buy Cat Food</span>
+<span class="material-symbols-outlined text-[14px] text-gray-400 group-hover:text-retro-border">drag_indicator</span>
+</div>
+<div class="flex gap-1 mt-2">
+<span class="px-1.5 py-0.5 bg-system-warning border border-retro-border text-[10px] font-bold rounded">Personal</span>
+</div>
+</div>
+<div class="bg-white p-3 border-2 border-retro-border shadow-[2px_2px_0px_0px_#000] cursor-grab active:cursor-grabbing hover:bg-gray-50 active:shadow-none active:translate-x-[2px] active:translate-y-[2px] transition-all group">
+<div class="flex justify-between items-start mb-1">
+<span class="text-xs font-bold">Draft Q4 Strategy</span>
+<span class="material-symbols-outlined text-[14px] text-gray-400 group-hover:text-retro-border">drag_indicator</span>
+</div>
+<div class="flex gap-1 mt-2">
+<span class="px-1.5 py-0.5 bg-system-primary text-white border border-retro-border text-[10px] font-bold rounded">Work</span>
+<span class="px-1.5 py-0.5 bg-red-100 border border-retro-border text-[10px] font-bold rounded text-black">High</span>
+</div>
+</div>
+<div class="bg-white p-3 border-2 border-retro-border shadow-[2px_2px_0px_0px_#000] cursor-grab active:cursor-grabbing hover:bg-gray-50 active:shadow-none active:translate-x-[2px] active:translate-y-[2px] transition-all group">
+<div class="flex justify-between items-start mb-1">
+<span class="text-xs font-bold">Dentist Appt</span>
+<span class="material-symbols-outlined text-[14px] text-gray-400 group-hover:text-retro-border">drag_indicator</span>
+</div>
+<div class="flex gap-1 mt-2">
+<span class="px-1.5 py-0.5 bg-system-success border border-retro-border text-[10px] font-bold rounded">Health</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="p-2 border-t-2 border-retro-border bg-gray-100">
+<button class="w-full py-1.5 bg-retro-border text-white text-xs font-bold uppercase hover:bg-black active:scale-[0.98] transition-all">
+                    + Add New Item
+                </button>
+</div>
+</div>
+</main>
+
+</body></html>

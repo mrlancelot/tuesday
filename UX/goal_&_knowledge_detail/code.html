@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RetroOS - Goal &amp; Knowledge Detail</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#4A90E2",
+                "background-light": "#F9F4ED",
+                "background-dark": "#121820",
+                "ink": "#222222",
+                "ink-light": "#555555",
+                "retro-border": "#222222",
+                "retro-surface": "#ffffff",
+              },
+              fontFamily: {
+                "display": ["Inter", "sans-serif"]
+              },
+              borderWidth: {
+                DEFAULT: '1px',
+                '2': '2px',
+                '3': '3px',
+              },
+              borderRadius: {
+                DEFAULT: "4px", 
+                "lg": "6px", 
+                "xl": "8px", 
+                "full": "9999px"
+              },
+              boxShadow: {
+                  'retro-sm': '2px 2px 0px 0px #222222',
+                  'retro': '4px 4px 0px 0px #222222',
+                  'retro-inner': 'inset 2px 2px 0px 0px rgba(0,0,0,0.05)',
+              }
+            },
+          },
+        }
+    </script>
+<style>::-webkit-scrollbar {
+            width: 16px;
+            height: 16px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F9F4ED;
+            border-left: 2px solid #222222;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ffffff;
+            border: 2px solid #222222;
+            border-radius: 0;
+            box-shadow: inset -1px -1px 0px #222222;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #e2e2e2;
+        }.markdown-content h1 { font-size: 2rem; font-weight: 800; margin-bottom: 0.75rem; color: #222222; letter-spacing: -0.03em; }
+        .markdown-content h2 { font-size: 1.25rem; font-weight: 700; margin-top: 2rem; margin-bottom: 1rem; color: #222222; border-bottom: 2px solid #222222; padding-bottom: 0.5rem; display: inline-block; }
+        .markdown-content p { margin-bottom: 1.25rem; line-height: 1.6; color: #222222; font-weight: 500; }
+        .markdown-content ul { list-style-type: square; padding-left: 1.5rem; margin-bottom: 1.5rem; }
+        .markdown-content li { margin-bottom: 0.5rem; font-weight: 500; }
+        .markdown-content code { background-color: #F9F4ED; padding: 0.2rem 0.4rem; border: 1px solid #222222; border-radius: 2px; font-family: monospace; font-size: 0.9em; color: #c0392b; font-weight: 600; }
+        .markdown-content pre { background-color: #ffffff; padding: 1rem; border-radius: 4px; overflow-x: auto; margin-bottom: 1.5rem; border: 2px solid #222222; box-shadow: 4px 4px 0px 0px #222222; }
+        .markdown-content pre code { background-color: transparent; border: none; padding: 0; color: #222222; }input[type="checkbox"] {
+            accent-color: #4A90E2;
+            border: 2px solid #222222;
+            border-radius: 2px;
+            width: 1.1em;
+            height: 1.1em;
+            cursor: pointer;
+        }
+        input[type="checkbox"]:checked {
+            background-color: #4A90E2;
+            border-color: #222222;
+        }
+    </style>
+</head>
+<body class="bg-background-light font-display text-ink antialiased h-screen flex flex-col overflow-hidden selection:bg-primary selection:text-white">
+<header class="flex-none flex items-center justify-between whitespace-nowrap border-b-2 border-solid border-retro-border bg-white px-6 py-3 z-20">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-ink">
+<div class="size-8 bg-primary text-white flex items-center justify-center border-2 border-retro-border shadow-retro-sm">
+<span class="material-symbols-outlined text-xl">grid_view</span>
+</div>
+<h2 class="text-ink text-xl font-extrabold leading-tight tracking-tight uppercase">RetroOS</h2>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-ink text-sm font-bold hover:text-primary transition-colors uppercase tracking-wide" href="#">Dashboard</a>
+<a class="text-primary text-sm font-bold border-b-2 border-primary pb-0.5 uppercase tracking-wide" href="#">Goals</a>
+<a class="text-ink text-sm font-bold hover:text-primary transition-colors uppercase tracking-wide" href="#">Knowledge</a>
+<a class="text-ink text-sm font-bold hover:text-primary transition-colors uppercase tracking-wide" href="#">Calendar</a>
+</nav>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<div class="relative hidden sm:block w-full max-w-xs">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-ink-light">
+<span class="material-symbols-outlined text-[20px] font-bold">search</span>
+</div>
+<input class="block w-full rounded-md border-2 border-retro-border bg-white py-2 pl-10 pr-4 text-sm text-ink focus:border-primary focus:ring-0 placeholder:text-ink-light shadow-retro-sm font-medium" placeholder="Search system (Cmd+K)" type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="relative p-2 text-ink hover:bg-background-light border-2 border-transparent hover:border-retro-border rounded-md transition-all">
+<span class="material-symbols-outlined font-bold">notifications</span>
+<span class="absolute top-2 right-2 size-2.5 rounded-full bg-primary border border-white"></span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-md size-9 border-2 border-retro-border shadow-retro-sm cursor-pointer" data-alt="User profile picture showing a smiling woman" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD3mjyIVuBxQOGEKpHS9lrdvDorsfcRXzwUxOB4lgiYCsvCVSEg9vM_d8tOgbMFSVmDwCF9KePmrSSnNIdtBgYPHUX22YhMfLNs50wqoCB5QqTmMqiLm31F8UteBeB8kR83yzhowbhCilkk7UqmjA7WxhFzLJK9tKl-me9AhXvtsNUmv7bwIy31SAvBjRCCWHVpBySZFHckJF8zC2-kYGGe-dWyNyFK97_mFEm1E2qPVnpxhHz8Gh9WA9Tg4UvVjf6qHevJ5Xx4HHY");'></div>
+</div>
+</div>
+</header>
+<main class="flex-1 flex overflow-hidden bg-background-light">
+<aside class="hidden xl:flex w-64 flex-col border-r-2 border-retro-border bg-[#F9F4ED] pt-6 pb-4 overflow-y-auto">
+<div class="px-4 mb-8">
+<button class="flex w-full items-center justify-center gap-2 rounded-md border-2 border-retro-border bg-primary px-4 py-2.5 text-white shadow-retro hover:translate-y-0.5 hover:shadow-retro-sm transition-all active:shadow-none active:translate-y-1">
+<span class="material-symbols-outlined text-[20px] font-bold">add</span>
+<span class="text-sm font-bold uppercase tracking-wide">New Item</span>
+</button>
+</div>
+<div class="px-3 mb-6">
+<h3 class="px-3 text-xs font-black text-ink uppercase tracking-wider mb-3">Workspace</h3>
+<ul class="space-y-2">
+<li>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-bold text-ink rounded-md bg-white border-2 border-retro-border shadow-retro-sm" href="#">
+<span class="material-symbols-outlined text-primary text-[20px]">flag</span>
+                            GOAL-04: Beta MVP
+                        </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-bold text-ink-light hover:bg-white hover:text-ink hover:border-2 hover:border-retro-border rounded-md border-2 border-transparent transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">flag</span>
+                            GOAL-05: Marketing
+                        </a>
+</li>
+</ul>
+</div>
+<div class="px-3">
+<h3 class="px-3 text-xs font-black text-ink uppercase tracking-wider mb-3">Quick Links</h3>
+<ul class="space-y-2">
+<li>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-bold text-ink-light hover:bg-white hover:text-ink hover:border-2 hover:border-retro-border rounded-md border-2 border-transparent transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">star</span>
+                            Favorites
+                        </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-bold text-ink-light hover:bg-white hover:text-ink hover:border-2 hover:border-retro-border rounded-md border-2 border-transparent transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">article</span>
+                            All Notes
+                        </a>
+</li>
+</ul>
+</div>
+</aside>
+<div class="flex-1 flex flex-col lg:flex-row min-w-0 bg-background-light">
+<section class="flex-none w-full lg:w-[420px] flex flex-col border-r-2 border-retro-border bg-white h-full overflow-hidden">
+<div class="px-6 py-5 border-b-2 border-retro-border bg-white sticky top-0 z-10">
+<div class="flex items-center gap-2 text-xs font-bold text-ink-light mb-3 uppercase tracking-wide">
+<span class="hover:text-ink cursor-pointer hover:underline">Goals</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-ink">GOAL-04</span>
+</div>
+<div class="flex justify-between items-start gap-4">
+<h1 class="text-2xl font-extrabold text-ink leading-tight tracking-tight">Launch Beta MVP</h1>
+<button class="text-ink hover:bg-background-light border-2 border-transparent hover:border-retro-border p-1 rounded-md transition-all">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto p-6 space-y-8">
+<div class="flex flex-wrap gap-3">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-sm text-xs font-bold uppercase tracking-wide bg-white text-ink border-2 border-retro-border shadow-retro-sm">
+<span class="size-2 rounded-full bg-green-500 border border-retro-border"></span>
+                            Active
+                        </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-sm text-xs font-bold uppercase tracking-wide bg-white text-ink border-2 border-retro-border shadow-retro-sm">
+<span class="material-symbols-outlined text-[14px]">priority_high</span>
+                            High Priority
+                        </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-sm text-xs font-bold uppercase tracking-wide bg-background-light text-ink border-2 border-retro-border">
+<span class="material-symbols-outlined text-[14px]">calendar_today</span>
+                            Due Oct 24
+                        </span>
+</div>
+<div>
+<div class="flex justify-between items-end mb-2">
+<h3 class="text-xs font-black text-ink uppercase tracking-wider">Progress</h3>
+<span class="text-sm font-black text-ink border border-retro-border bg-white px-2 py-0.5 shadow-retro-sm">45%</span>
+</div>
+<div class="h-4 w-full bg-white rounded-md overflow-hidden border-2 border-retro-border relative">
+<div class="h-full bg-primary border-r-2 border-retro-border relative" style="width: 45%">
+<div class="absolute inset-0 opacity-30" style="background-image: repeating-linear-gradient(45deg, #000 0, #000 1px, transparent 0, transparent 50%); background-size: 10px 10px;"></div>
+</div>
+</div>
+</div>
+<div>
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-xs font-black text-ink uppercase tracking-wider">Linked Tasks</h3>
+<button class="p-1 text-ink hover:bg-background-light border-2 border-transparent hover:border-retro-border rounded-md transition-all">
+<span class="material-symbols-outlined text-[20px] font-bold">add</span>
+</button>
+</div>
+<ul class="space-y-3">
+<li class="group flex items-start gap-3 p-3 rounded-md border-2 border-dashed border-gray-300 hover:border-retro-border hover:bg-background-light transition-all">
+<div class="relative flex items-center pt-0.5">
+<input checked="" class="peer size-5 appearance-none rounded-sm border-2 border-gray-400 bg-gray-100 checked:bg-gray-500 checked:border-gray-500 focus:ring-0 cursor-pointer" type="checkbox"/>
+<span class="material-symbols-outlined absolute text-white pointer-events-none opacity-0 peer-checked:opacity-100 text-[16px] left-[1px] font-bold">check</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-medium text-gray-500 line-through truncate">Define database schema</p>
+</div>
+</li>
+<li class="group flex items-start gap-3 p-3 rounded-md border-2 border-retro-border bg-white shadow-retro-sm">
+<div class="relative flex items-center pt-0.5">
+<input class="peer size-5 appearance-none rounded-sm border-2 border-retro-border bg-white checked:bg-primary checked:border-primary focus:ring-0 cursor-pointer" type="checkbox"/>
+<span class="material-symbols-outlined absolute text-white pointer-events-none opacity-0 peer-checked:opacity-100 text-[16px] left-[1px] font-bold">check</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-bold text-ink">Configure API routes</p>
+<div class="flex items-center gap-2 mt-2">
+<span class="px-1.5 py-0.5 rounded-sm text-[10px] font-bold bg-white text-ink border border-retro-border uppercase tracking-wide">Backend</span>
+</div>
+</div>
+<div class="opacity-0 group-hover:opacity-100 transition-opacity flex items-center">
+<button class="text-ink hover:bg-gray-100 p-1 rounded"><span class="material-symbols-outlined text-[18px]">drag_indicator</span></button>
+</div>
+</li>
+<li class="group flex items-start gap-3 p-3 rounded-md border-2 border-transparent hover:border-retro-border hover:bg-background-light transition-all">
+<div class="relative flex items-center pt-0.5">
+<input class="peer size-5 appearance-none rounded-sm border-2 border-retro-border bg-white checked:bg-primary checked:border-primary focus:ring-0 cursor-pointer" type="checkbox"/>
+<span class="material-symbols-outlined absolute text-white pointer-events-none opacity-0 peer-checked:opacity-100 text-[16px] left-[1px] font-bold">check</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-bold text-ink">Setup authentication middleware</p>
+</div>
+</li>
+<li class="group flex items-start gap-3 p-3 rounded-md border-2 border-transparent hover:border-retro-border hover:bg-background-light transition-all">
+<div class="relative flex items-center pt-0.5">
+<input class="peer size-5 appearance-none rounded-sm border-2 border-retro-border bg-white checked:bg-primary checked:border-primary focus:ring-0 cursor-pointer" type="checkbox"/>
+<span class="material-symbols-outlined absolute text-white pointer-events-none opacity-0 peer-checked:opacity-100 text-[16px] left-[1px] font-bold">check</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-bold text-ink">Frontend Integration Test</p>
+</div>
+</li>
+</ul>
+</div>
+<div>
+<h3 class="text-xs font-black text-ink uppercase tracking-wider mb-3">Team</h3>
+<div class="flex -space-x-2 overflow-hidden">
+<img alt="Team member" class="inline-block size-9 rounded-full ring-2 ring-retro-border bg-white" data-alt="Portrait of a smiling woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD57i8QC3b3TRDjPnznZ7NTsFdofUrhDOI21D4uA1bEmDNIQinFijDSe3G4-2NbfVuakGBUxMUfcoKqejyXaRf3rGjILeE2HZpIKtoWp1O1hRmuLBjmj_mfr2nvth9L5ORCxnha9yYbG2lN4VtlNWgk0L_8o6hOpatnBwC3EaOyIZoKC6EEZDYaLo7-oBr8ZO9JBNHBJp6owt6ifJvOxP5WWzJBu5bkPvx59thXnuFUSW5-8Sz2OTUTG7x670UeSN4RkZ2dbW-Tibw"/>
+<img alt="Team member" class="inline-block size-9 rounded-full ring-2 ring-retro-border bg-white" data-alt="Portrait of a man with short hair" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCH1wYvB6l2vOBDL5abGm2-RXVmlHaXw4op_ZcaHSRRxrFWxVmwRuX3u6ths0zCCsSgIuxvzPyXa9BVT9HsgJz8RsPuajmeL3cDHjzvPxVvZ7F0zcMzAnuDlDttoyg4L2aQiQ_r41WaPAULwDQ5Vq3Mqo6Xa48rc_qpuV0BYd_rcUWBHCwJtXqeTIjjGOEXh4HfY6ngCz0pLSEiWCrM17bWWdHjh5CZpIrY3EHgRCPZN55SZx9n9EorlzG-Urb3G1JqLodKZRBJB8A"/>
+<img alt="Team member" class="inline-block size-9 rounded-full ring-2 ring-retro-border bg-white" data-alt="Portrait of a smiling man with glasses" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIK3ZrJk_32ccsbf9ryMmraUulCdBEoOUEbxLHwB2tX7ZjaN6caa5WHriPj6P5JH29ou7T5IO_HazSUWK1GyI5m4TqKgXyszqsNZfl_fXoveF1H8bgMrWAQV2eoYHjKcr4yfxCf6IhcIMbp1N-zddV6sHGoPSGNAPIZiTOqqfXYWzMaVAm8_0NoV0H5iK-HFtoBh41ncdP-SgbJIOKnr2fK4FeuDcBwf95SemDkdYsdBlT8JoF78FNwhoSNUyVKjyyV-TOZDqoruM"/>
+<button class="inline-flex size-9 items-center justify-center rounded-full bg-white ring-2 ring-retro-border text-xs font-bold text-ink hover:bg-background-light transition-colors">
+                                +2
+                            </button>
+</div>
+</div>
+</div>
+</section>
+<section class="flex-1 flex flex-col h-full bg-white relative">
+<div class="flex-none px-6 py-2 border-b-2 border-retro-border bg-white flex items-center gap-4 sticky top-0 z-10">
+<div class="flex items-center text-ink border-r-2 border-retro-border pr-4">
+<span class="material-symbols-outlined mr-2 text-[20px]">description</span>
+<span class="text-xs font-bold uppercase tracking-wider">Editor</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-1.5 text-ink hover:bg-background-light border-2 border-transparent hover:border-retro-border rounded-md transition-all" title="Bold">
+<span class="material-symbols-outlined text-[20px] font-bold">format_bold</span>
+</button>
+<button class="p-1.5 text-ink hover:bg-background-light border-2 border-transparent hover:border-retro-border rounded-md transition-all" title="Italic">
+<span class="material-symbols-outlined text-[20px] font-bold">format_italic</span>
+</button>
+<button class="p-1.5 text-ink hover:bg-background-light border-2 border-transparent hover:border-retro-border rounded-md transition-all" title="Underline">
+<span class="material-symbols-outlined text-[20px] font-bold">format_underlined</span>
+</button>
+</div>
+<div class="w-0.5 h-6 bg-retro-border"></div>
+<div class="flex items-center gap-1">
+<button class="p-1.5 text-ink hover:bg-background-light border-2 border-transparent hover:border-retro-border rounded-md transition-all" title="H1">
+<span class="material-symbols-outlined text-[20px] font-bold">title</span>
+</button>
+<button class="p-1.5 text-ink hover:bg-background-light border-2 border-transparent hover:border-retro-border rounded-md transition-all" title="Link">
+<span class="material-symbols-outlined text-[20px] font-bold">link</span>
+</button>
+<button class="p-1.5 text-ink hover:bg-background-light border-2 border-transparent hover:border-retro-border rounded-md transition-all" title="Code Block">
+<span class="material-symbols-outlined text-[20px] font-bold">code</span>
+</button>
+</div>
+<div class="flex-1"></div>
+<span class="text-xs font-bold text-ink-light uppercase tracking-wide">Last saved 2m ago</span>
+<button class="bg-primary text-white text-xs font-bold px-4 py-2 rounded-md border-2 border-retro-border hover:translate-y-0.5 hover:shadow-retro-sm shadow-retro transition-all active:shadow-none active:translate-y-1 uppercase tracking-wide">
+                        Save Changes
+                    </button>
+</div>
+<div class="flex-1 overflow-y-auto bg-white">
+<div class="max-w-4xl mx-auto px-12 py-12">
+<div class="mb-8 pb-6 border-b-2 border-dashed border-gray-300">
+<div class="flex items-center gap-3 mb-4">
+<span class="px-2 py-1 rounded-sm bg-white text-ink border-2 border-retro-border text-xs font-mono font-bold shadow-retro-sm">N-101</span>
+<div class="flex items-center text-xs font-bold text-ink-light gap-1 uppercase tracking-wide">
+<span class="material-symbols-outlined text-[16px]">link</span>
+                                    Linked to <a class="text-primary hover:underline" href="#">GOAL-04</a>
+</div>
+</div>
+<h1 class="text-5xl font-extrabold text-ink tracking-tight mb-4">System Architecture</h1>
+<p class="text-xl text-ink font-medium">Overview of the microservices topology and data flow patterns.</p>
+</div>
+<article class="markdown-content">
+<p>The system utilizes a distributed microservices architecture to ensure scalability and fault tolerance. Each service communicates asynchronously via an event bus.</p>
+<h2>1. Core Services</h2>
+<p>We have identified three primary domains for the Beta MVP launch:</p>
+<ul>
+<li><strong>Auth Service:</strong> Handles JWT issuance and validation.</li>
+<li><strong>Task Engine:</strong> Manages state transitions for user goals.</li>
+<li><strong>Notification Worker:</strong> Processes email and push queues.</li>
+</ul>
+<h2>2. Data Flow Diagram</h2>
+<p>Primary data ingestion happens through the API Gateway, which routes requests based on the <code>/v1/{service}</code> path prefix.</p>
+<div class="my-8 rounded-sm overflow-hidden border-2 border-retro-border bg-white relative aspect-[16/9] shadow-retro">
+<img alt="A diagram drawn on a whiteboard showing system architecture boxes and arrows" class="object-cover w-full h-full grayscale hover:grayscale-0 transition-all duration-500 contrast-125" data-alt="Abstract representation of system architecture diagram" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBq0coRv8mzjCv6B0ZuC10VR0s4RcmuAutgek5Ab-UEITMe4HSEzlh1AkmyqO-5R6k9DczexLw5irGgAy1eTk5rC2xluBcsR8Am6Cpf5TdRsXwHXlKKVmlGwoSLbe1IJqeMIDuJcMuovl69zJgUQGKv3bmxqJA4gqHN_U5dHk1uEaCDnWoqbhtnapz-5AETD1RX7esvfyEhnCNv2HEZ4fGAsNUbzeeXvlw-aIGbTd5OnUm9eZAnPgpuwhg85otAOD-DVdl8m3MLqb0"/>
+<div class="absolute bottom-3 right-3 px-3 py-1 bg-white rounded-sm text-xs font-bold text-ink border-2 border-retro-border shadow-retro-sm">Fig 1.0: Infrastructure Map</div>
+</div>
+<h2>3. API Configuration</h2>
+<p>Below is the standard configuration for the main entry point.</p>
+<pre><code>// config.ts
+export const apiConfig = {
+  timeout: 5000,
+  retries: 3,
+  endpoints: {
+    auth: "https://auth.retroos.internal",
+    tasks: "https://tasks.retroos.internal"
+  }
+};</code></pre>
+<h2>4. Next Steps</h2>
+<p>Before deployment, we need to finalize the <a class="text-primary hover:underline font-bold" href="#">security audit</a> and stress test the database connection pool.</p>
+</article>
+<div class="mt-16 pt-8 border-t-2 border-retro-border flex flex-wrap gap-6">
+<div class="flex flex-col gap-2">
+<span class="text-xs font-black text-ink uppercase tracking-wider">Created By</span>
+<div class="flex items-center gap-3">
+<img alt="Creator" class="size-8 rounded-full border-2 border-retro-border" data-alt="Portrait of a smiling woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsuZ3JhXYqRCBZlKow_mah0Esdt2OREDV3GKD2i2mlXqm0N3xxAHHURWVn4EGsa0n0mE1lMy1R293L3wM_LAt1YgR_mzGtWSyiSWKfKH_eMHbAoX73rqZ-uDTM4ulsDjvimGO7OUw89mdIecinrDKVMLLUjdyealfB1lkPPT54GPfYNjfeSlr7oqSj4plt73uTHTvd72e6zF1gSpIob7hjJLyOkfebLp5jPHYoSz6dFRd0iaiu_mkntJcOCqbWMv8WqVYqH-UnpJQ"/>
+<span class="text-sm font-bold text-ink">Sarah Jenkins</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 ml-auto">
+<span class="text-xs font-black text-ink uppercase tracking-wider">Tags</span>
+<div class="flex gap-2">
+<span class="px-2 py-1 bg-white border-2 border-retro-border rounded-sm text-xs font-bold text-ink shadow-retro-sm hover:translate-y-0.5 hover:shadow-none transition-all cursor-pointer">#architecture</span>
+<span class="px-2 py-1 bg-white border-2 border-retro-border rounded-sm text-xs font-bold text-ink shadow-retro-sm hover:translate-y-0.5 hover:shadow-none transition-all cursor-pointer">#backend</span>
+<span class="px-2 py-1 bg-white border-2 border-retro-border rounded-sm text-xs font-bold text-ink shadow-retro-sm hover:translate-y-0.5 hover:shadow-none transition-all cursor-pointer">#mvp</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</body></html>

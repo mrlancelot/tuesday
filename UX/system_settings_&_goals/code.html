@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>System Settings &amp; Goals</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4A90E2",
+                        "background-light": "#F9F4ED",
+                        "background-dark": "#101822",
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen flex flex-col overflow-hidden text-[#0d141b] dark:text-white">
+<div class="relative flex-1 flex flex-col w-full h-full bg-[url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&amp;w=2564&amp;auto=format&amp;fit=crop')] bg-cover bg-center" data-alt="Abstract fluid blue and purple gradient background representing a modern desktop wallpaper">
+<div class="absolute inset-0 bg-white/30 dark:bg-black/40 backdrop-blur-sm z-0"></div>
+<div class="relative z-10 m-auto w-full max-w-4xl shadow-2xl rounded-xl overflow-hidden border-2 border-white/50 dark:border-white/10 flex flex-col bg-white dark:bg-[#1e293b] h-[85vh] transition-all duration-300">
+<div class="bg-primary px-4 py-3 flex items-center justify-between select-none border-b-2 border-white/10">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-white text-[20px]">settings_system_daydream</span>
+<h1 class="text-white font-bold text-base tracking-wide">OS Configuration <span class="opacity-70 font-normal ml-2 text-xs border border-white/30 px-1.5 py-0.5 rounded">v1.0.4</span></h1>
+</div>
+<div class="flex gap-2">
+<button class="w-3 h-3 rounded-full bg-white/30 hover:bg-white/50 transition-colors"></button>
+<button class="w-3 h-3 rounded-full bg-white/30 hover:bg-white/50 transition-colors"></button>
+<button class="w-3 h-3 rounded-full bg-red-400 hover:bg-red-300 transition-colors"></button>
+</div>
+</div>
+<div class="flex flex-1 overflow-hidden">
+<div class="w-64 bg-[#F9F4ED] dark:bg-slate-900 border-r-2 border-slate-200 dark:border-slate-700 flex flex-col p-4 gap-1 hidden sm:flex">
+<div class="pb-4 mb-2 border-b-2 border-slate-200 dark:border-slate-700">
+<p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3 px-2">System</p>
+<button class="flex items-center gap-3 w-full px-3 py-2 bg-primary/10 text-primary rounded-lg font-medium text-sm transition-all">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+                         Configuration
+                         </button>
+<button class="flex items-center gap-3 w-full px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg font-medium text-sm transition-all mt-1">
+<span class="material-symbols-outlined text-[20px]">memory</span>
+                        Process Monitor
+                    </button>
+</div>
+<div>
+<p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3 px-2 mt-2">Drives</p>
+<button class="flex items-center gap-3 w-full px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg font-medium text-sm transition-all">
+<span class="material-symbols-outlined text-[20px]">hard_drive</span>
+                        Local Disk (C:)
+                    </button>
+<button class="flex items-center gap-3 w-full px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg font-medium text-sm transition-all mt-1">
+<span class="material-symbols-outlined text-[20px]">cloud</span>
+                        Network Drive (Z:)
+                    </button>
+</div>
+<div class="mt-auto pt-4 border-t-2 border-slate-200 dark:border-slate-700">
+<div class="bg-primary/5 p-3 rounded-lg border-2 border-primary/10">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-sm">info</span>
+<span class="text-xs font-bold text-primary">System Status</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400">All systems operational. Memory usage normal.</p>
+</div>
+</div>
+</div>
+<div class="flex-1 flex flex-col bg-white dark:bg-slate-800 overflow-hidden">
+<div class="px-8 py-6 border-b-2 border-slate-100 dark:border-slate-700">
+<h2 class="text-2xl font-bold text-slate-900 dark:text-white">System Constraints</h2>
+<p class="text-slate-500 dark:text-slate-400 text-sm mt-1">Configure active process limits and memory allocation for goals.</p>
+</div>
+<div class="flex-1 overflow-y-auto p-8">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
+<div class="bg-[#F9F4ED] dark:bg-slate-900/50 p-6 rounded-xl border-2 border-slate-200 dark:border-slate-700 shadow-sm relative group overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-primary">speed</span>
+</div>
+<label class="block text-sm font-bold text-[#222222] dark:text-slate-300 mb-2">Max Active Processes (Goals)</label>
+<div class="flex items-center gap-4">
+<div class="relative w-32">
+<select class="appearance-none w-full bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-600 hover:border-primary focus:border-primary rounded-lg py-2 pl-4 pr-10 text-[#222222] dark:text-white font-mono text-lg font-bold shadow-sm focus:outline-none focus:ring-0 transition-colors cursor-pointer">
+<option value="1">01</option>
+<option value="2">02</option>
+<option selected="" value="3">03</option>
+<option value="4">04</option>
+<option value="5">05</option>
+</select>
+<div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
+<span class="material-symbols-outlined text-slate-500">expand_more</span>
+</div>
+</div>
+<span class="text-sm text-[#222222] dark:text-slate-400 max-w-[200px] leading-tight font-medium">Limiting active processes improves system focus and output efficiency.</span>
+</div>
+<div class="mt-4 w-full bg-slate-200 dark:bg-slate-700 rounded-full h-1.5 overflow-hidden">
+<div class="bg-primary h-1.5 rounded-full" style="width: 75%"></div>
+</div>
+<div class="flex justify-between mt-1 text-[10px] text-[#222222] uppercase font-bold tracking-wider">
+<span>Load</span>
+<span>75% Capacity</span>
+</div>
+</div>
+<div class="bg-[#F9F4ED] dark:bg-slate-900/50 p-6 rounded-xl border-2 border-slate-200 dark:border-slate-700 shadow-sm flex flex-col justify-center items-start">
+<h3 class="text-sm font-bold text-slate-700 dark:text-slate-300 mb-4">Quick Actions</h3>
+<div class="flex flex-wrap gap-3 w-full">
+<button class="flex-1 min-w-[140px] bg-primary hover:bg-blue-600 text-white px-4 py-3 rounded-lg font-medium text-sm transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 group border-2 border-transparent">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">add_circle</span>
+                                    Initialize Goal
+                                </button>
+<button class="flex-1 min-w-[140px] bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border-2 border-slate-200 dark:border-slate-600 px-4 py-3 rounded-lg font-medium text-sm transition-all shadow-sm hover:shadow flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">inventory_2</span>
+                                    Archive Mode
+                                </button>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">terminal</span>
+                            Process Manager
+                        </h3>
+<div class="flex bg-[#F9F4ED] dark:bg-slate-900 p-1 rounded-lg border-2 border-slate-100 dark:border-slate-700">
+<button class="px-3 py-1.5 bg-white dark:bg-slate-700 shadow-sm text-xs font-bold text-slate-900 dark:text-white rounded-md transition-all">Active</button>
+<button class="px-3 py-1.5 text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">Archived</button>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 rounded-xl shadow-sm overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b-2 border-slate-200 dark:border-slate-700 bg-[#F9F4ED] dark:bg-slate-900/50">
+<th class="py-3 px-5 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider w-12">PID</th>
+<th class="py-3 px-5 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Process Name</th>
+<th class="py-3 px-5 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Status</th>
+<th class="py-3 px-5 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider hidden sm:table-cell">Memory (Tasks)</th>
+<th class="py-3 px-5 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-700">
+<tr class="group hover:bg-blue-50/50 dark:hover:bg-blue-900/10 transition-colors">
+<td class="py-4 px-5 text-xs font-mono text-slate-400">01</td>
+<td class="py-4 px-5">
+<div class="flex flex-col">
+<span class="font-semibold text-slate-900 dark:text-white">Learn Rust Programming</span>
+<span class="text-xs text-slate-500">Started: 2 days ago</span>
+</div>
+</td>
+<td class="py-4 px-5">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
+                                            Running
+                                        </span>
+</td>
+<td class="py-4 px-5 hidden sm:table-cell">
+<div class="w-32 bg-slate-100 dark:bg-slate-700 rounded-full h-2 mb-1">
+<div class="bg-primary h-2 rounded-full" style="width: 45%"></div>
+</div>
+<span class="text-[10px] text-slate-400 font-mono">5/11 subtasks</span>
+</td>
+<td class="py-4 px-5 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors p-1" title="Archive">
+<span class="material-symbols-outlined text-[20px]">archive</span>
+</button>
+</td>
+</tr>
+<tr class="group hover:bg-blue-50/50 dark:hover:bg-blue-900/10 transition-colors">
+<td class="py-4 px-5 text-xs font-mono text-slate-400">02</td>
+<td class="py-4 px-5">
+<div class="flex flex-col">
+<span class="font-semibold text-slate-900 dark:text-white">Marathon Training</span>
+<span class="text-xs text-slate-500">Started: 1 week ago</span>
+</div>
+</td>
+<td class="py-4 px-5">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400">
+<span class="w-1.5 h-1.5 rounded-full bg-yellow-500"></span>
+                                            Idle
+                                        </span>
+</td>
+<td class="py-4 px-5 hidden sm:table-cell">
+<div class="w-32 bg-slate-100 dark:bg-slate-700 rounded-full h-2 mb-1">
+<div class="bg-primary h-2 rounded-full" style="width: 15%"></div>
+</div>
+<span class="text-[10px] text-slate-400 font-mono">2/14 subtasks</span>
+</td>
+<td class="py-4 px-5 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors p-1" title="Archive">
+<span class="material-symbols-outlined text-[20px]">archive</span>
+</button>
+</td>
+</tr>
+<tr class="group hover:bg-blue-50/50 dark:hover:bg-blue-900/10 transition-colors">
+<td class="py-4 px-5 text-xs font-mono text-slate-400">03</td>
+<td class="py-4 px-5">
+<div class="flex flex-col">
+<span class="font-semibold text-slate-900 dark:text-white">Q3 Financial Audit</span>
+<span class="text-xs text-slate-500">Started: Yesterday</span>
+</div>
+</td>
+<td class="py-4 px-5">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
+                                            Running
+                                        </span>
+</td>
+<td class="py-4 px-5 hidden sm:table-cell">
+<div class="w-32 bg-slate-100 dark:bg-slate-700 rounded-full h-2 mb-1">
+<div class="bg-primary h-2 rounded-full" style="width: 80%"></div>
+</div>
+<span class="text-[10px] text-slate-400 font-mono">8/10 subtasks</span>
+</td>
+<td class="py-4 px-5 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors p-1" title="Archive">
+<span class="material-symbols-outlined text-[20px]">archive</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="p-4 bg-[#F9F4ED] dark:bg-slate-900/30 border-t-2 border-slate-200 dark:border-slate-700 flex items-center justify-center gap-2 text-slate-400 text-sm">
+<span class="material-symbols-outlined text-sm">block</span>
+<span>Max capacity reached. Archive a goal to initialize a new process.</span>
+</div>
+</div>
+</div>
+<div class="px-8 py-3 bg-[#F9F4ED] dark:bg-slate-900 border-t-2 border-slate-200 dark:border-slate-700 flex justify-between items-center text-xs text-[#222222] font-mono">
+<div class="flex items-center gap-4">
+<span>MEM: 640K OK</span>
+<span>ACTIVE_SLOTS: 3/3</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+<span>ONLINE</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute top-10 left-10 flex flex-col gap-8 z-0 hidden lg:flex">
+<div class="flex flex-col items-center gap-2 group cursor-pointer w-20">
+<div class="w-12 h-12 bg-white/20 backdrop-blur-md rounded-lg flex items-center justify-center border border-white/30 shadow-lg group-hover:bg-white/30 transition-all">
+<span class="material-symbols-outlined text-white text-3xl drop-shadow-md">folder</span>
+</div>
+<span class="text-white text-xs font-medium text-center drop-shadow-md px-2 py-0.5 rounded bg-black/20 group-hover:bg-primary transition-colors">My Documents</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer w-20">
+<div class="w-12 h-12 bg-white/20 backdrop-blur-md rounded-lg flex items-center justify-center border border-white/30 shadow-lg group-hover:bg-white/30 transition-all">
+<span class="material-symbols-outlined text-white text-3xl drop-shadow-md">delete</span>
+</div>
+<span class="text-white text-xs font-medium text-center drop-shadow-md px-2 py-0.5 rounded bg-black/20 group-hover:bg-primary transition-colors">Recycle Bin</span>
+</div>
+</div>
+</div>
+</body></html>

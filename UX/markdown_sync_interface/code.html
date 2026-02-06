@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Markdown Sync Interface</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4A90E2","retro-bg": "#F9F4ED","retro-text": "#222222","retro-error": "#E94F37",},
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"],
+                    },
+                    boxShadow: {
+                        "retro": "4px 4px 0px 0px #000000",
+                        "retro-sm": "2px 2px 0px 0px #000000",
+                        "retro-hover": "2px 2px 0px 0px #000000",
+                    }
+                },
+            },
+        }
+    </script>
+<style>::-webkit-scrollbar {
+            width: 12px;
+            height: 12px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fff;
+            border-left: 2px solid #000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border: 2px solid #000;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #aaa;
+        }
+    </style>
+</head>
+<body class="bg-retro-bg font-display text-retro-text min-h-screen flex flex-col overflow-hidden selection:bg-primary selection:text-white">
+<header class="flex items-center justify-between bg-white px-6 py-4 shrink-0 border-b-2 border-black sticky top-0 z-20">
+<div class="flex items-center gap-4">
+<div class="flex h-10 w-10 items-center justify-center border-2 border-black bg-white shadow-retro-sm text-retro-text">
+<span class="material-symbols-outlined text-2xl">terminal</span>
+</div>
+<div>
+<h1 class="text-xl font-bold leading-none tracking-tight">tasks.md</h1>
+<p class="text-xs font-bold text-gray-500 uppercase tracking-widest mt-1">Sync Interface</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center gap-2 px-3 py-1.5 bg-white text-xs font-mono font-bold text-retro-text border-2 border-black shadow-retro-sm">
+<span class="w-2.5 h-2.5 bg-yellow-400 border border-black animate-pulse"></span>
+            Last edited: Just now
+        </div>
+<button class="flex items-center justify-center h-10 w-10 bg-white border-2 border-black shadow-retro-sm hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-none transition-all active:bg-gray-100">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="flex items-center justify-center h-10 w-10 bg-white border-2 border-black shadow-retro-sm hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-none transition-all active:bg-gray-100">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+</header>
+<main class="flex flex-1 flex-col lg:flex-row overflow-hidden p-6 gap-6">
+<section class="flex flex-col flex-1 min-w-0 bg-white border-2 border-black shadow-retro relative z-10">
+<div class="flex items-center justify-between px-4 py-2 border-b-2 border-black bg-gray-50">
+<div class="flex gap-2">
+<button class="p-1.5 hover:bg-gray-200 border-2 border-transparent hover:border-black rounded-none text-retro-text transition-all" title="Bold">
+<span class="material-symbols-outlined text-[20px]">format_bold</span>
+</button>
+<button class="p-1.5 hover:bg-gray-200 border-2 border-transparent hover:border-black rounded-none text-retro-text transition-all" title="Italic">
+<span class="material-symbols-outlined text-[20px]">format_italic</span>
+</button>
+<button class="p-1.5 hover:bg-gray-200 border-2 border-transparent hover:border-black rounded-none text-retro-text transition-all" title="List">
+<span class="material-symbols-outlined text-[20px]">format_list_bulleted</span>
+</button>
+<button class="p-1.5 hover:bg-gray-200 border-2 border-transparent hover:border-black rounded-none text-retro-text transition-all" title="Checklist">
+<span class="material-symbols-outlined text-[20px]">check_box</span>
+</button>
+<div class="w-0.5 h-6 bg-black mx-1 self-center"></div>
+<button class="p-1.5 hover:bg-gray-200 border-2 border-transparent hover:border-black rounded-none text-retro-text transition-all" title="Link">
+<span class="material-symbols-outlined text-[20px]">link</span>
+</button>
+</div>
+<span class="text-xs font-mono font-bold text-gray-400 uppercase">Markdown</span>
+</div>
+<div class="relative flex-1 overflow-hidden bg-white">
+<textarea class="w-full h-full p-6 bg-transparent border-0 resize-none focus:ring-0 font-mono text-sm leading-relaxed text-retro-text outline-none" spellcheck="false"># Q3 Goals
+## Launch MVP
+- [x] Design Database Schema
+- [ ] Implement Auth System @high
+- [ ] Build Frontend Skeleton
+  - [ ] Dashboard Layout
+  - [ ] Settings Page
+- [ ] Initial Deploy to Vercel
+## Marketing Push
+- [ ] Write 3 Blog Posts
+- [ ] Setup Social Media Accounts
+- [ ] Newsletter Design
+# Inbox
+- [ ] Buy groceries
+- [ ] Call Mom
+- [ ] Review PR #42
+</textarea>
+<div class="absolute top-6 right-6 pointer-events-none opacity-10">
+<span class="material-symbols-outlined text-6xl text-black">edit_note</span>
+</div>
+</div>
+<div class="px-4 py-2 border-t-2 border-black bg-gray-50 text-xs font-mono font-bold text-gray-500 flex justify-between">
+<span>Ln 12, Col 24</span>
+<span>UTF-8</span>
+</div>
+</section>
+<section class="flex flex-col w-full lg:w-[480px] shrink-0 bg-white border-2 border-black shadow-retro z-10">
+<div class="flex items-center justify-between px-6 py-4 border-b-2 border-black bg-gray-50">
+<h2 class="text-sm font-bold uppercase tracking-wider text-retro-text">Change Preview</h2>
+<div class="flex items-center gap-3">
+<span class="flex items-center gap-1.5 px-2 py-0.5 bg-white text-green-700 text-xs font-mono font-bold border-2 border-green-700 shadow-[2px_2px_0px_0px_#15803d]">
+<span class="material-symbols-outlined text-[14px]">add</span> 4
+                </span>
+<span class="flex items-center gap-1.5 px-2 py-0.5 bg-white text-red-700 text-xs font-mono font-bold border-2 border-red-700 shadow-[2px_2px_0px_0px_#b91c1c]">
+<span class="material-symbols-outlined text-[14px]">remove</span> 1
+                </span>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto p-6 space-y-6 bg-white">
+<div class="flex flex-col gap-3 p-4 bg-retro-error border-2 border-black shadow-retro-sm">
+<div class="flex items-start gap-3 text-white">
+<div class="shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-2xl">warning</span>
+</div>
+<div>
+<h3 class="font-bold text-base uppercase tracking-wide">Active Goal Limit</h3>
+<p class="mt-1 text-sm font-medium leading-relaxed opacity-90">
+                            You have 4 active high-priority goals. The strict hierarchy limit is 3. Please defer one goal before committing.
+                        </p>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<p class="text-xs font-bold text-gray-500 mb-3 uppercase tracking-wider border-b-2 border-gray-100 pb-1">Detected Changes</p>
+<div class="group flex flex-col p-3 bg-white border-2 border-black shadow-retro-sm transition-all hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none">
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-bold text-green-700 uppercase tracking-tight flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">add_circle</span> New Goal
+                        </span>
+<span class="text-[10px] font-mono text-black bg-gray-200 border border-black px-1.5 py-0.5">L24</span>
+</div>
+<div class="pl-3 border-l-4 border-green-500">
+<p class="font-mono text-sm text-retro-text font-bold">## Marketing Push</p>
+</div>
+</div>
+<div class="group flex flex-col p-3 bg-white border-2 border-black shadow-retro-sm transition-all hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none">
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-bold text-primary uppercase tracking-tight flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">edit</span> Modified
+                        </span>
+<span class="text-[10px] font-mono text-black bg-gray-200 border border-black px-1.5 py-0.5">L05</span>
+</div>
+<div class="pl-3 border-l-4 border-primary space-y-1">
+<p class="font-mono text-xs text-gray-400 line-through decoration-retro-error decoration-2">- [ ] Implement Auth System</p>
+<p class="font-mono text-sm text-retro-text bg-blue-50 -ml-1 pl-1 py-0.5 border border-blue-100">- [ ] Implement Auth System <span class="text-primary font-bold">@high</span></p>
+</div>
+</div>
+<div class="group flex flex-col p-3 bg-gray-50 border-2 border-gray-300 shadow-none opacity-80 hover:opacity-100 hover:border-black hover:shadow-retro-sm transition-all">
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-bold text-retro-error uppercase tracking-tight flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">delete</span> Removed
+                        </span>
+<span class="text-[10px] font-mono text-gray-500 bg-gray-100 border border-gray-300 px-1.5 py-0.5">L18</span>
+</div>
+<div class="pl-3 border-l-4 border-retro-error">
+<p class="font-mono text-sm text-gray-500 line-through decoration-2">- [x] Setup Initial Repo</p>
+</div>
+</div>
+</div>
+</div>
+<div class="p-6 border-t-2 border-black bg-gray-50">
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between text-xs text-gray-600 font-bold uppercase tracking-wider">
+<span>3 files affected</span>
+<span>Diff size: 2.4KB</span>
+</div>
+<button class="group relative flex w-full cursor-pointer items-center justify-center gap-3 overflow-hidden bg-primary text-white shadow-retro border-2 border-black active:shadow-none active:translate-x-[4px] active:translate-y-[4px] transition-all h-14 text-base font-bold tracking-wide hover:bg-blue-600">
+<span class="material-symbols-outlined">save_as</span>
+                    COMMIT CHANGES
+                </button>
+<div class="text-center">
+<button class="text-xs font-bold text-gray-500 hover:text-retro-error hover:underline decoration-2 underline-offset-4 uppercase tracking-wide">Discard local changes</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+</body></html>

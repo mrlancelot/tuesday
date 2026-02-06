@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>System Archive Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4A90E2", // Updated to retro blue
+                        "background-light": "#f6f7f8", 
+                        "background-dark": "#101822",
+                        "retro-beige": "#F9F4ED", // Updated to cabinet background
+                        "retro-gray": "#C0C0C0",
+                        "retro-dark": "#0d141b",
+                        "retro-text": "#222222", // New text color
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans", "sans-serif"],
+                        "mono": ["Courier New", "monospace"],
+                    },
+                    boxShadow: {
+                        "retro-out": "inset 1px 1px 0px 1px #ffffff, inset -1px -1px 0 1px #808080, 2px 2px 0 0 #000000",
+                        "retro-in": "inset 2px 2px 0px 0px #808080, inset -1px -1px 0 0px #ffffff",
+                        "retro-window": "4px 4px 0px 0px rgba(0,0,0,0.2)",
+                        "retro-card": "2px 2px 0px 0px rgba(0,0,0,0.1)",
+                    }
+                },
+            },
+        }
+    </script>
+<style>::-webkit-scrollbar {
+            width: 16px;
+            height: 16px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #dfdfdf;
+            border-left: 1px solid #000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c0c0c0;
+            border: 1px solid #000;
+            box-shadow: inset 1px 1px white, inset -1px -1px #808080;
+        }
+        ::-webkit-scrollbar-button {
+            background: #c0c0c0;
+            border: 1px solid #000;
+            height: 16px;
+            box-shadow: inset 1px 1px white, inset -1px -1px #808080;
+        }.bg-dither {
+            background-color: #E8E4D9;
+            background-image: radial-gradient(#d3cfc2 1px, transparent 1px);
+            background-size: 4px 4px;
+        }
+    </style>
+</head>
+<body class="bg-dither min-h-screen font-display flex items-center justify-center p-4 md:p-10 text-retro-text">
+<div class="w-full max-w-[1024px] bg-[#c0c0c0] border-2 border-black shadow-retro-window flex flex-col h-[800px] max-h-screen relative overflow-hidden">
+<div class="bg-primary text-white px-2 py-1 flex items-center justify-between border-b-2 border-black select-none">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">dns</span>
+<h1 class="font-bold tracking-wide text-sm uppercase">System Archive Manager</h1>
+</div>
+<div class="flex gap-1">
+<button class="w-5 h-5 bg-[#c0c0c0] border border-black flex items-center justify-center shadow-retro-out active:shadow-retro-in group">
+<span class="material-symbols-outlined text-black text-[14px] font-bold">minimize</span>
+</button>
+<button class="w-5 h-5 bg-[#c0c0c0] border border-black flex items-center justify-center shadow-retro-out active:shadow-retro-in group">
+<span class="material-symbols-outlined text-black text-[14px] font-bold">check_box_outline_blank</span>
+</button>
+<button class="w-5 h-5 bg-[#c0c0c0] border border-black flex items-center justify-center shadow-retro-out active:shadow-retro-in group">
+<span class="material-symbols-outlined text-black text-[14px] font-bold">close</span>
+</button>
+</div>
+</div>
+<div class="flex px-1 py-1 gap-4 border-b border-white shadow-[0_1px_0_#808080]">
+<button class="px-2 text-sm text-retro-text hover:bg-primary hover:text-white transition-colors duration-0"><u>F</u>ile</button>
+<button class="px-2 text-sm text-retro-text hover:bg-primary hover:text-white transition-colors duration-0"><u>E</u>dit</button>
+<button class="px-2 text-sm text-retro-text hover:bg-primary hover:text-white transition-colors duration-0"><u>V</u>iew</button>
+<button class="px-2 text-sm text-retro-text hover:bg-primary hover:text-white transition-colors duration-0"><u>H</u>elp</button>
+</div>
+<div class="flex items-center gap-2 p-2 border-b border-black bg-[#d4d4d4]">
+<div class="flex gap-1 border-r-2 border-[#808080] pr-2">
+<button class="p-1 border border-transparent hover:border-black/20 hover:shadow-retro-out active:shadow-retro-in rounded-sm text-retro-text">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+</button>
+<button class="p-1 border border-transparent hover:border-black/20 hover:shadow-retro-out active:shadow-retro-in rounded-sm text-retro-text opacity-50">
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+<button class="p-1 border border-transparent hover:border-black/20 hover:shadow-retro-out active:shadow-retro-in rounded-sm text-retro-text">
+<span class="material-symbols-outlined text-[20px]">arrow_upward</span>
+</button>
+</div>
+<div class="flex-1 bg-white border-2 border-[#808080] border-r-white border-b-white shadow-retro-in px-2 py-1 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">folder_open</span>
+<span class="text-sm font-mono text-retro-text w-full">C:\System\Archive\Goals\</span>
+</div>
+<div class="flex gap-1 pl-2 border-l-2 border-white">
+<button class="p-1 border border-transparent hover:border-black/20 hover:shadow-retro-out active:shadow-retro-in rounded-sm text-retro-text bg-primary/20">
+<span class="material-symbols-outlined text-[20px]">view_list</span>
+</button>
+<button class="p-1 border border-transparent hover:border-black/20 hover:shadow-retro-out active:shadow-retro-in rounded-sm text-retro-text">
+<span class="material-symbols-outlined text-[20px]">grid_view</span>
+</button>
+</div>
+</div>
+<div class="flex flex-1 overflow-hidden">
+<div class="w-64 bg-white border-r-2 border-[#808080] flex flex-col p-2 overflow-y-auto shadow-retro-in">
+<div class="text-xs font-bold text-gray-500 mb-2 uppercase tracking-wider pl-1">Directory Tree</div>
+<div class="space-y-1">
+<div class="flex items-center gap-1 p-1 hover:bg-primary/10 cursor-pointer">
+<span class="material-symbols-outlined text-[16px] text-gray-400">arrow_right</span>
+<span class="material-symbols-outlined text-[18px] text-primary">desktop_windows</span>
+<span class="text-sm truncate text-retro-text">Desktop</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1 p-1 hover:bg-primary/10 cursor-pointer">
+<span class="material-symbols-outlined text-[16px] text-gray-800 rotate-90">arrow_right</span>
+<span class="material-symbols-outlined text-[18px] text-primary">folder_open</span>
+<span class="text-sm truncate font-bold text-retro-text">My Documents</span>
+</div>
+<div class="pl-4 border-l border-gray-300 ml-2.5 space-y-1 mt-1">
+<div class="flex items-center gap-1 p-1 hover:bg-primary/10 cursor-pointer">
+<span class="material-symbols-outlined text-[16px] text-gray-400">arrow_right</span>
+<span class="material-symbols-outlined text-[18px] text-primary">folder</span>
+<span class="text-sm truncate text-retro-text">Active Projects</span>
+</div>
+<div class="flex items-center gap-1 p-1 bg-primary text-white cursor-pointer border border-dotted border-white/50">
+<span class="material-symbols-outlined text-[16px] text-white rotate-90">arrow_right</span>
+<span class="material-symbols-outlined text-[18px] text-white">folder_open</span>
+<span class="text-sm truncate font-medium">Archive</span>
+</div>
+<div class="pl-4 border-l border-gray-300 ml-2.5 space-y-1 mt-1">
+<div class="flex items-center gap-1 p-1 hover:bg-primary/10 cursor-pointer">
+<span class="material-symbols-outlined text-[18px] text-primary">folder</span>
+<span class="text-sm truncate text-retro-text">Goals (2022)</span>
+</div>
+<div class="flex items-center gap-1 p-1 hover:bg-primary/10 cursor-pointer">
+<span class="material-symbols-outlined text-[18px] text-primary">folder</span>
+<span class="text-sm truncate text-retro-text">Tasks (Completed)</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-1 p-1 hover:bg-primary/10 cursor-pointer">
+<span class="material-symbols-outlined text-[16px] text-gray-400">arrow_right</span>
+<span class="material-symbols-outlined text-[18px] text-gray-400">dns</span>
+<span class="text-sm truncate text-retro-text">Network Places</span>
+</div>
+</div>
+</div>
+<div class="flex-1 bg-retro-beige flex flex-col shadow-retro-in overflow-hidden">
+<div class="grid grid-cols-12 gap-2 px-3 py-1 bg-[#dfdfdf] border-b border-[#808080] shadow-[0_1px_0_white]">
+<div class="col-span-1 border-r border-[#bfbfbf] text-xs font-bold text-retro-text pl-1">Type</div>
+<div class="col-span-2 border-r border-[#bfbfbf] text-xs font-bold text-retro-text pl-1">System_ID</div>
+<div class="col-span-5 border-r border-[#bfbfbf] text-xs font-bold text-retro-text pl-1">Name / Description</div>
+<div class="col-span-2 border-r border-[#bfbfbf] text-xs font-bold text-retro-text pl-1">Archived_Date</div>
+<div class="col-span-2 text-xs font-bold text-retro-text pl-1">Action</div>
+</div>
+<div class="flex-1 overflow-y-auto bg-retro-beige p-3 space-y-3">
+<div class="group grid grid-cols-12 gap-2 px-3 py-3 items-center bg-white border-2 border-black hover:border-primary cursor-pointer shadow-retro-card hover:translate-y-[-1px] transition-transform duration-100">
+<div class="col-span-1 flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px] text-gray-400 group-hover:text-primary">description</span>
+</div>
+<div class="col-span-2 font-mono text-sm tracking-tight text-gray-600 font-bold">GL-4022-A</div>
+<div class="col-span-5 text-sm font-medium truncate text-retro-text">Launch Personal Website v1.0</div>
+<div class="col-span-2 text-sm font-mono text-gray-600">1999-10-12</div>
+<div class="col-span-2 flex justify-end">
+<button class="bg-[#c0c0c0] hover:bg-[#d0d0d0] text-black text-xs font-bold px-3 py-1 border border-black shadow-retro-out active:shadow-retro-in active:translate-y-[1px]">
+                                Restore
+                            </button>
+</div>
+</div>
+<div class="group grid grid-cols-12 gap-2 px-3 py-3 items-center bg-white border-2 border-black hover:border-primary cursor-pointer shadow-retro-card hover:translate-y-[-1px] transition-transform duration-100">
+<div class="col-span-1 flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px] text-gray-400 group-hover:text-primary">description</span>
+</div>
+<div class="col-span-2 font-mono text-sm tracking-tight text-gray-600 font-bold">GL-4051-C</div>
+<div class="col-span-5 text-sm font-medium truncate text-retro-text">Complete Marathon Training</div>
+<div class="col-span-2 text-sm font-mono text-gray-600">1999-11-01</div>
+<div class="col-span-2 flex justify-end">
+<button class="bg-[#c0c0c0] hover:bg-[#d0d0d0] text-black text-xs font-bold px-3 py-1 border border-black shadow-retro-out active:shadow-retro-in active:translate-y-[1px]">
+                                Restore
+                            </button>
+</div>
+</div>
+<div class="group grid grid-cols-12 gap-2 px-3 py-3 items-center bg-white border-2 border-black hover:border-primary cursor-pointer shadow-retro-card hover:translate-y-[-1px] transition-transform duration-100">
+<div class="col-span-1 flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px] text-green-600">check_circle</span>
+</div>
+<div class="col-span-2 font-mono text-sm tracking-tight text-gray-600 font-bold">TK-9910-X</div>
+<div class="col-span-5 text-sm font-medium truncate text-retro-text">Buy Groceries (Weekly Stock)</div>
+<div class="col-span-2 text-sm font-mono text-gray-600">Yesterday</div>
+<div class="col-span-2 flex justify-end">
+<button class="bg-[#c0c0c0] hover:bg-[#d0d0d0] text-black text-xs font-bold px-3 py-1 border border-black shadow-retro-out active:shadow-retro-in active:translate-y-[1px]">
+                                Restore
+                            </button>
+</div>
+</div>
+<div class="group grid grid-cols-12 gap-2 px-3 py-3 items-center bg-white border-2 border-black hover:border-primary cursor-pointer shadow-retro-card hover:translate-y-[-1px] transition-transform duration-100">
+<div class="col-span-1 flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px] text-green-600">check_circle</span>
+</div>
+<div class="col-span-2 font-mono text-sm tracking-tight text-gray-600 font-bold">TK-9923-F</div>
+<div class="col-span-5 text-sm font-medium truncate text-retro-text">Fax Tax Returns to CPA</div>
+<div class="col-span-2 text-sm font-mono text-gray-600">Yesterday</div>
+<div class="col-span-2 flex justify-end">
+<button class="bg-[#c0c0c0] hover:bg-[#d0d0d0] text-black text-xs font-bold px-3 py-1 border border-black shadow-retro-out active:shadow-retro-in active:translate-y-[1px]">
+                                Restore
+                            </button>
+</div>
+</div>
+<div class="group grid grid-cols-12 gap-2 px-3 py-3 items-center bg-white border-2 border-black hover:border-primary cursor-pointer shadow-retro-card hover:translate-y-[-1px] transition-transform duration-100">
+<div class="col-span-1 flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px] text-gray-400 group-hover:text-primary">image</span>
+</div>
+<div class="col-span-2 font-mono text-sm tracking-tight text-gray-600 font-bold">IMG-0042</div>
+<div class="col-span-5 text-sm font-medium truncate text-retro-text">Screenshot_backup_v2.bmp</div>
+<div class="col-span-2 text-sm font-mono text-gray-600">1998-05-22</div>
+<div class="col-span-2 flex justify-end">
+<button class="bg-[#c0c0c0] hover:bg-[#d0d0d0] text-black text-xs font-bold px-3 py-1 border border-black shadow-retro-out active:shadow-retro-in active:translate-y-[1px]">
+                                Restore
+                            </button>
+</div>
+</div>
+<div class="group grid grid-cols-12 gap-2 px-3 py-3 items-center bg-white border-2 border-black hover:border-primary cursor-pointer shadow-retro-card hover:translate-y-[-1px] transition-transform duration-100">
+<div class="col-span-1 flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px] text-gray-400 group-hover:text-primary">description</span>
+</div>
+<div class="col-span-2 font-mono text-sm tracking-tight text-gray-600 font-bold">NT-3391</div>
+<div class="col-span-5 text-sm font-medium truncate text-retro-text">Meeting Notes - Q4 Strategy</div>
+<div class="col-span-2 text-sm font-mono text-gray-600">1999-01-15</div>
+<div class="col-span-2 flex justify-end">
+<button class="bg-[#c0c0c0] hover:bg-[#d0d0d0] text-black text-xs font-bold px-3 py-1 border border-black shadow-retro-out active:shadow-retro-in active:translate-y-[1px]">
+                               Restore
+                           </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-[#c0c0c0] border-t-2 border-[#808080] p-1 flex items-center justify-between text-xs font-mono select-none">
+<div class="flex gap-4 px-2 border border-transparent shadow-retro-in bg-[#c0c0c0]">
+<span class="text-retro-text">6 object(s)</span>
+<span class="text-retro-text">428 KB</span>
+</div>
+<div class="flex gap-2">
+<div class="px-2 border border-transparent shadow-retro-in bg-[#c0c0c0] flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+<span class="text-retro-text">System Ready</span>
+</div>
+</div>
+</div>
+<div class="absolute bottom-0.5 right-0.5 w-4 h-4 flex items-end justify-end cursor-se-resize">
+<svg fill="none" height="12" viewBox="0 0 12 12" width="12">
+<path d="M10 10L11 11M7 10L10 7M4 10L10 4" stroke="#808080" stroke-width="1"></path>
+</svg>
+</div>
+</div>
+</body></html>

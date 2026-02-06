@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Task Detail &amp; Note Editor - Retro 90s</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#3e8eef",
+                        "background-light": "#F9F4ED", // Updated warm beige per request
+                        "background-dark": "#101822",
+                        "retro-gray": "#c0c0c0",
+                        "retro-dark": "#222222", // Dark ink text color
+                        "retro-border": "#222222", // Updated border color per request
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans", "sans-serif"]
+                    },
+                    boxShadow: {
+                        "retro": "4px 4px 0px 0px #222222", // Updated shadow color
+                        "retro-sm": "2px 2px 0px 0px #222222", // Updated shadow color
+                        "retro-inset": "inset 2px 2px 0px 0px #808080, inset -2px -2px 0px 0px #ffffff",
+                    },
+                    borderWidth: {
+                        "retro": "2px",
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem", 
+                        "lg": "0.25rem", 
+                        "xl": "0.5rem", 
+                        "full": "0.75rem"
+                    },
+                },
+            },
+        }
+    </script>
+<style>::-webkit-scrollbar {
+            width: 16px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+            border-left: 2px solid #222222;}
+        ::-webkit-scrollbar-thumb {
+            background: #c0c0c0;
+            border: 2px solid #222222;box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #808080;
+        }
+        ::-webkit-scrollbar-button {
+            background: #c0c0c0;
+            border: 2px solid #222222;height: 16px;
+            display: block;
+        }.markdown-content h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .markdown-content h2 { font-size: 1.25rem; font-weight: 600; margin-top: 1rem; margin-bottom: 0.5rem; }
+        .markdown-content ul { list-style-type: disc; padding-left: 1.5rem; }
+        .markdown-content li { margin-bottom: 0.25rem; }
+        .markdown-content code { background-color: #eee; padding: 2px 4px; font-family: monospace; border: 1px solid #ccc; }.retro-checkbox {
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            background: #fff;
+            border: 2px solid #222222;box-shadow: 2px 2px 0 #c0c0c0;
+            cursor: pointer;
+            position: relative;
+        }
+        .retro-checkbox:checked::after {
+            content: '✓';
+            position: absolute;
+            top: -4px;
+            left: 1px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen flex items-center justify-center p-4 md:p-8">
+<div class="relative w-full max-w-6xl flex flex-col bg-white dark:bg-slate-800 border-retro border-retro-border shadow-retro">
+<header class="bg-primary flex items-center justify-between px-3 py-2 border-b-retro border-retro-border select-none">
+<div class="flex items-center gap-2 text-white">
+<span class="material-symbols-outlined text-lg">calendar_view_day</span>
+<h1 class="text-sm md:text-base font-bold tracking-tight uppercase">Task: T-1002 - Implement Calendar View</h1>
+</div>
+<div class="flex gap-1">
+<button class="w-6 h-6 flex items-center justify-center bg-[#c0c0c0] border-retro border-retro-border hover:bg-white active:translate-x-[1px] active:translate-y-[1px] active:shadow-none shadow-[1px_1px_0px_0px_#222222]">
+<span class="material-symbols-outlined text-sm text-black font-bold">minimize</span>
+</button>
+<button class="w-6 h-6 flex items-center justify-center bg-[#c0c0c0] border-retro border-retro-border hover:bg-white active:translate-x-[1px] active:translate-y-[1px] active:shadow-none shadow-[1px_1px_0px_0px_#222222]">
+<span class="material-symbols-outlined text-sm text-black font-bold">check_box_outline_blank</span>
+</button>
+<button class="w-6 h-6 flex items-center justify-center bg-[#c0c0c0] border-retro border-retro-border hover:bg-red-200 active:translate-x-[1px] active:translate-y-[1px] active:shadow-none shadow-[1px_1px_0px_0px_#222222]">
+<span class="material-symbols-outlined text-sm text-black font-bold">close</span>
+</button>
+</div>
+</header>
+<div class="bg-[#f0f0f0] dark:bg-slate-700 border-b-retro border-retro-border px-4 py-3 flex flex-wrap gap-4 items-center text-sm">
+<div class="flex items-center gap-2 bg-white dark:bg-slate-900 border-retro border-retro-border px-3 py-1 shadow-retro-sm">
+<span class="text-gray-500 font-semibold uppercase text-xs tracking-wider">Goal</span>
+<a class="text-primary hover:underline font-bold" href="#">G-001 (Launch MVP)</a>
+</div>
+<div class="flex items-center gap-2 bg-white dark:bg-slate-900 border-retro border-retro-border px-3 py-1 shadow-retro-sm">
+<span class="text-gray-500 font-semibold uppercase text-xs tracking-wider">Status</span>
+<span class="flex items-center gap-1 font-bold text-amber-600">
+<span class="w-2 h-2 bg-amber-500 rounded-full border border-retro-border inline-block"></span>
+                    Doing
+                </span>
+</div>
+<div class="flex items-center gap-2 bg-white dark:bg-slate-900 border-retro border-retro-border px-3 py-1 shadow-retro-sm">
+<span class="text-gray-500 font-semibold uppercase text-xs tracking-wider">Priority</span>
+<span class="bg-orange-100 text-orange-900 border-2 border-retro-border px-2 py-0.5 text-xs font-bold shadow-[1px_1px_0px_0px_#222222]">P2</span>
+</div>
+<div class="ml-auto text-xs text-gray-500 dark:text-gray-400 font-mono">
+                ID: T-1002
+            </div>
+</div>
+<div class="flex flex-col lg:flex-row h-full min-h-[600px]">
+<main class="flex-1 flex flex-col border-r-retro border-retro-border min-w-0">
+<div class="flex items-center gap-1 p-2 bg-[#e0e0e0] dark:bg-slate-700 border-b-retro border-retro-border overflow-x-auto">
+<div class="flex gap-0.5">
+<button class="p-1.5 hover:bg-white border border-transparent hover:border-retro-border active:bg-gray-200" title="Bold">
+<span class="material-symbols-outlined text-[20px] text-gray-800 dark:text-gray-200">format_bold</span>
+</button>
+<button class="p-1.5 hover:bg-white border border-transparent hover:border-retro-border active:bg-gray-200" title="Italic">
+<span class="material-symbols-outlined text-[20px] text-gray-800 dark:text-gray-200">format_italic</span>
+</button>
+<button class="p-1.5 hover:bg-white border border-transparent hover:border-retro-border active:bg-gray-200" title="Underline">
+<span class="material-symbols-outlined text-[20px] text-gray-800 dark:text-gray-200">format_underlined</span>
+</button>
+</div>
+<div class="w-[2px] h-6 bg-gray-400 mx-1 border-r border-white"></div>
+<div class="flex gap-0.5">
+<button class="p-1.5 hover:bg-white border border-transparent hover:border-retro-border active:bg-gray-200" title="Heading 1">
+<span class="material-symbols-outlined text-[20px] text-gray-800 dark:text-gray-200">title</span>
+</button>
+<button class="p-1.5 hover:bg-white border border-transparent hover:border-retro-border active:bg-gray-200" title="Quote">
+<span class="material-symbols-outlined text-[20px] text-gray-800 dark:text-gray-200">format_quote</span>
+</button>
+</div>
+<div class="w-[2px] h-6 bg-gray-400 mx-1 border-r border-white"></div>
+<div class="flex gap-0.5">
+<button class="p-1.5 hover:bg-white border border-transparent hover:border-retro-border active:bg-gray-200" title="Bullet List">
+<span class="material-symbols-outlined text-[20px] text-gray-800 dark:text-gray-200">format_list_bulleted</span>
+</button>
+<button class="p-1.5 hover:bg-white border border-transparent hover:border-retro-border active:bg-gray-200" title="Checklist">
+<span class="material-symbols-outlined text-[20px] text-gray-800 dark:text-gray-200">check_box</span>
+</button>
+</div>
+<div class="w-[2px] h-6 bg-gray-400 mx-1 border-r border-white"></div>
+<button class="p-1.5 hover:bg-white border border-transparent hover:border-retro-border active:bg-gray-200 ml-auto" title="Insert Link">
+<span class="material-symbols-outlined text-[20px] text-gray-800 dark:text-gray-200">link</span>
+</button>
+</div>
+<div class="flex-1 bg-white dark:bg-slate-800 p-6 overflow-y-auto relative group">
+<div class="absolute top-4 right-6 bg-[#fff9c4] text-[#8d6e63] border border-[#d7ccc8] px-2 py-0.5 text-xs font-mono shadow-sm">
+                        Linked Note: N-102
+                    </div>
+<div class="markdown-content text-retro-dark dark:text-gray-100 max-w-3xl">
+<h1>Implementation Plan</h1>
+<p class="mb-4 text-gray-800 dark:text-gray-300">Need to integrate the <code class="text-sm">react-calendar</code> library to replace the legacy date picker. This will improve UX and allow for multi-day selection.</p>
+<h2>Requirements</h2>
+<ul class="list-disc pl-5 mb-4 text-gray-800 dark:text-gray-300 space-y-1">
+<li>Must support dark mode automatically based on system preference.</li>
+<li>Events should be fetched from the <code class="text-sm">/api/v1/events</code> endpoint.</li>
+<li>Clicking a day should open the Day Detail Modal.</li>
+</ul>
+<h2>Checklist</h2>
+<div class="space-y-2 mt-2">
+<label class="flex items-start gap-3 cursor-pointer group/check">
+<input checked="" class="retro-checkbox mt-0.5" type="checkbox"/>
+<span class="text-gray-500 line-through decoration-2">Install dependencies (npm install react-calendar)</span>
+</label>
+<label class="flex items-start gap-3 cursor-pointer group/check">
+<input checked="" class="retro-checkbox mt-0.5" type="checkbox"/>
+<span class="text-gray-500 line-through decoration-2">Create basic wrapper component</span>
+</label>
+<label class="flex items-start gap-3 cursor-pointer group/check">
+<input class="retro-checkbox mt-0.5" type="checkbox"/>
+<span class="text-retro-dark dark:text-white font-medium">Style override to match Retro UI theme</span>
+</label>
+<label class="flex items-start gap-3 cursor-pointer group/check">
+<input class="retro-checkbox mt-0.5" type="checkbox"/>
+<span class="text-retro-dark dark:text-white font-medium">Connect state management (Zustand store)</span>
+</label>
+</div>
+<div class="mt-8 border-t-2 border-dashed border-gray-300 pt-4 text-gray-400 italic text-sm">
+<p>Last edited by User-1 on Oct 24, 1999 at 4:20 PM</p>
+</div>
+</div>
+</div>
+<div class="bg-[#f0f0f0] dark:bg-slate-700 border-t-retro border-retro-border px-3 py-1 text-xs font-mono text-gray-600 dark:text-gray-400 flex justify-between">
+<span>Line 42, Column 12</span>
+<span>UTF-8</span>
+<span>Markdown</span>
+</div>
+</main>
+<aside class="w-full lg:w-72 bg-[#f4f4f4] dark:bg-slate-900 p-4 flex flex-col gap-6 border-l-0 lg:border-l-retro border-retro-border">
+<section>
+<h3 class="text-xs font-bold uppercase tracking-widest text-gray-500 mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">tune</span>
+                        Workflow
+                    </h3>
+<div class="space-y-3">
+<button class="w-full flex items-center justify-center gap-2 bg-white dark:bg-slate-800 border-retro border-retro-border px-4 py-2 shadow-retro hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all active:bg-gray-100 dark:active:bg-slate-700 group">
+<span class="material-symbols-outlined text-green-600 group-hover:scale-110 transition-transform">check_circle</span>
+<span class="font-bold text-gray-800 dark:text-white">Move to Done</span>
+</button>
+<button class="w-full flex items-center justify-center gap-2 bg-white dark:bg-slate-800 border-retro border-retro-border px-4 py-2 shadow-retro hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all active:bg-gray-100 dark:active:bg-slate-700 group">
+<span class="material-symbols-outlined text-gray-500 group-hover:scale-110 transition-transform">archive</span>
+<span class="font-bold text-gray-800 dark:text-white">Move to Backlog</span>
+</button>
+</div>
+</section>
+<hr class="border-t-2 border-gray-300 border-b border-white h-0"/>
+<section>
+<h3 class="text-xs font-bold uppercase tracking-widest text-gray-500 mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">schedule</span>
+                        Time Tracking
+                    </h3>
+<div class="bg-white dark:bg-slate-800 border-retro border-retro-border p-3 shadow-retro-sm mb-3">
+<div class="flex items-center justify-between mb-2">
+<span class="text-sm font-semibold text-gray-600 dark:text-gray-300">Total Spent</span>
+<span class="font-mono font-bold text-lg text-primary">1h 45m</span>
+</div>
+<div class="w-full bg-gray-200 h-2 border border-retro-border relative">
+<div class="bg-primary h-full w-2/3 absolute top-0 left-0"></div>
+</div>
+<div class="flex justify-between text-[10px] text-gray-500 mt-1 font-mono">
+<span>0h</span>
+<span>Est: 2.5h</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2 mb-3">
+<label class="block">
+<span class="text-[10px] uppercase font-bold text-gray-500">Add Time</span>
+<input class="w-full mt-1 px-2 py-1 bg-white border-retro border-retro-border text-sm focus:outline-none focus:bg-yellow-50 font-mono" placeholder="30m" type="text"/>
+</label>
+<label class="block">
+<span class="text-[10px] uppercase font-bold text-gray-500">Estimate</span>
+<input class="w-full mt-1 px-2 py-1 bg-white border-retro border-retro-border text-sm focus:outline-none focus:bg-yellow-50 font-mono" type="text" value="2.5h"/>
+</label>
+</div>
+<button class="w-full bg-primary text-white border-retro border-retro-border px-4 py-2 shadow-retro hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all active:bg-blue-600 flex items-center justify-center gap-2 font-bold uppercase tracking-wide text-sm">
+<span class="material-symbols-outlined text-lg">play_arrow</span>
+                        Start Timer
+                    </button>
+</section>
+<hr class="border-t-2 border-gray-300 border-b border-white h-0"/>
+<section>
+<h3 class="text-xs font-bold uppercase tracking-widest text-gray-500 mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">label</span>
+                        Tags
+                    </h3>
+<div class="flex flex-wrap gap-2 mb-3">
+<span class="inline-flex items-center px-2 py-0.5 bg-yellow-100 text-yellow-800 text-xs font-medium border border-retro-border shadow-[2px_2px_0px_0px_rgba(34,34,34,0.1)]">
+                            #frontend
+                            <button class="ml-1 hover:text-red-600"><span class="material-symbols-outlined text-[10px] font-bold">close</span></button>
+</span>
+<span class="inline-flex items-center px-2 py-0.5 bg-blue-100 text-blue-800 text-xs font-medium border border-retro-border shadow-[2px_2px_0px_0px_rgba(34,34,34,0.1)]">
+                            #ui-design
+                            <button class="ml-1 hover:text-red-600"><span class="material-symbols-outlined text-[10px] font-bold">close</span></button>
+</span>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-2 top-1.5 text-gray-400 text-sm">add</span>
+<input class="w-full pl-7 pr-2 py-1 bg-white border-retro border-retro-border text-sm focus:outline-none focus:bg-yellow-50 font-mono" placeholder="Add tag..." type="text"/>
+</div>
+</section>
+<div class="mt-auto pt-4 text-center">
+<button class="text-xs text-gray-500 hover:text-primary underline decoration-dotted">Delete Task</button>
+</div>
+</aside>
+</div>
+</div>
+
+</body></html>
